@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tábua de Maré — Paranaguá, PR</title>
+<meta name="description" content="Tábua de maré de Paranaguá (PR), estação 60132 — Porto de Paranaguá, Cais Oeste. Dados oficiais DHN/CHM para 2026 e 2027, com curva do dia, preamares e baixamares.">
+<meta name="theme-color" content="#0c2534">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c2534'/%3E%3Cpath d='M4 20c4 0 4-4 8-4s4 4 8 4 4-4 8-4' fill='none' stroke='%2355b7c0' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme: light dark;
+    --paper:#f2eee4;
+    --card:#fffdf7;
+    --ink:#122a38;
+    --ink-soft:#5d6d75;
+    --line:#ded6c6;
+    --navy:#0c2534;
+    --navy-2:#123449;
+    --cream:#f6f1e3;
+    --teal:#0e6f7c;
+    --teal-soft:#dcecee;
+    --amber:#a55f05;
+    --amber-soft:#f4e6cf;
+    --shadow:0 1px 2px rgba(16,42,56,.05),0 10px 30px rgba(16,42,56,.06);
+    --radius:16px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0a1218;
+      --card:#101e27;
+      --ink:#e9e3d4;
+      --ink-soft:#93a3ab;
+      --line:#22333e;
+      --navy:#0e2737;
+      --navy-2:#153c50;
+      --cream:#f1ead9;
+      --teal:#58b9c2;
+      --teal-soft:#0f2e35;
+      --amber:#dfa45c;
+      --amber-soft:#2b2214;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(14,111,124,.06), transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:min(980px,100% - 40px);margin-inline:auto}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:relative;
+    background:linear-gradient(150deg,var(--navy-2),var(--navy) 55%);
+    color:var(--cream);
+    padding:30px 0 54px;
+    overflow:hidden;
+  }
+  .site-head .wrap{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:44px;height:44px;flex:none}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.55rem,3.4vw,2.15rem);line-height:1.1;margin:0;letter-spacing:.005em}
+  .place{margin:3px 0 0;font-size:.92rem;color:#c3d3d6}
+  .station{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.13em;color:#9db2b8;text-align:right;line-height:1.7}
+  .station b{color:#d6e2e2;font-weight:500}
+  .waves{position:absolute;inset:auto 0 0 0;width:100%;height:96px;pointer-events:none}
+  .waves path{fill:rgba(255,255,255,.045)}
+  .waves path + path{fill:rgba(255,255,255,.03)}
+
+  /* ---------- now card ---------- */
+  .now-card{
+    position:relative;
+    margin-top:-38px;
+    display:grid;
+    grid-template-columns:1.12fr .88fr;
+    gap:26px;
+    background:linear-gradient(155deg,var(--navy-2),var(--navy));
+    color:var(--cream);
+    border-radius:var(--radius);
+    padding:26px 30px 24px;
+    box-shadow:0 18px 44px rgba(7,24,34,.22);
+    overflow:hidden;
+  }
+  .now-card .eyebrow{color:#9fb7bd}
+  .now-height{
+    font-family:var(--serif);
+    font-size:clamp(3.6rem,10vw,5.6rem);
+    line-height:.92;
+    letter-spacing:-.015em;
+    font-variant-numeric:tabular-nums lining-nums;
+    margin:6px 0 4px;
+  }
+  .now-height .unit{font-size:.3em;margin-left:8px;color:#a7bcc1;font-family:var(--sans);letter-spacing:.02em}
+  .trend{display:inline-flex;align-items:center;gap:7px;margin:2px 0 0;font-size:.95rem;color:#cfe0df}
+  .trend::before{content:"";width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid currentColor;transform:translateY(-1px)}
+  .trend.down::before{border-bottom:0;border-top:8px solid currentColor;transform:translateY(1px)}
+  .trend.flat::before{width:9px;height:2px;border:0;background:currentColor}
+  .now-date{margin:12px 0 0;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:#8ea7ae}
+  .next{border-left:1px solid rgba(255,255,255,.14);padding-left:26px;display:flex;flex-direction:column;justify-content:center;min-height:150px}
+  .next-type{margin:6px 0 0;font-family:var(--serif);font-size:1.22rem;color:#e8dfc9}
+  .next-time{margin:2px 0 0;font-family:var(--mono);font-size:2.15rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .next-time .next-height{font-size:.62em;color:#a9bfc3;margin-left:8px}
+  .countdown{margin:8px 0 0;font-size:.86rem;color:#9fb7bd}
+  .eyebrow{margin:0;font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:6px;margin:26px 0 18px}
+  .tab{
+    border:0;background:transparent;color:var(--ink-soft);
+    font:inherit;font-size:.9rem;font-weight:500;
+    padding:8px 16px;border-radius:999px;cursor:pointer;
+  }
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+
+  /* ---------- bars & buttons ---------- */
+  .daybar{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+  .daybar h2{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin:0;flex:1;text-align:center}
+  .navbtn{
+    width:40px;height:40px;flex:none;border-radius:50%;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+    font-size:1.25rem;line-height:0;cursor:pointer;
+  }
+  .navbtn:hover:not(:disabled){border-color:var(--ink-soft)}
+  .navbtn:disabled{opacity:.3;cursor:default}
+  .ghost{
+    border:1px solid var(--line);background:transparent;color:var(--ink-soft);
+    font:inherit;font-size:.78rem;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  }
+  .ghost:hover{color:var(--ink);border-color:var(--ink-soft)}
+  .datepick{
+    font:inherit;font-size:.8rem;padding:8px 10px;border:1px solid var(--line);
+    border-radius:10px;background:var(--card);color:var(--ink);
+  }
+  .todaybtn{
+    border:0;background:var(--teal-soft);color:var(--teal);
+    font:inherit;font-size:.8rem;font-weight:600;padding:9px 14px;border-radius:999px;cursor:pointer;
+  }
+  .todaybtn:disabled{opacity:.4;cursor:default}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px;
+  }
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .card-head h3{margin:0;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .hint{font-size:.74rem;color:var(--ink-soft)}
+
+  /* ---------- chart ---------- */
+  #chart{color:var(--teal)}
+  #chart svg{display:block;width:100%;height:auto;overflow:visible}
+  .grid line{stroke:var(--line);stroke-width:1}
+  .grid line.zero{stroke:var(--ink-soft);stroke-width:1.1;opacity:.5}
+  .grid line.vline{stroke-dasharray:2 5;opacity:.7}
+  .grid text{fill:var(--ink-soft);font-family:var(--mono)}
+  .area{fill:url(#tideGrad)}
+  .line{fill:none;stroke:var(--teal);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+  .ev-dot{stroke:var(--card);stroke-width:2}
+  .ev-dot.pm{fill:var(--teal)}
+  .ev-dot.bm{fill:var(--amber)}
+  .nowline{stroke:var(--ink);stroke-dasharray:3 4;stroke-width:1.1;opacity:.5}
+  .nowdot{fill:var(--card);stroke:var(--ink);stroke-width:2}
+  .stats{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:10px;padding-top:12px;border-top:1px dashed var(--line);font-size:.8rem;color:var(--ink-soft)}
+  .stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+  /* ---------- events table ---------- */
+  table.events{width:100%;border-collapse:collapse}
+  .events th{
+    text-align:left;font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;
+    color:var(--ink-soft);font-weight:600;padding:6px 10px;border-bottom:1px solid var(--line);
+  }
+  .events td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .events tr:last-child td{border-bottom:0}
+  .events .name{display:flex;align-items:center;gap:9px}
+  .pill{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:.62rem}
+  .pm .pill{background:var(--teal-soft);color:var(--teal)}
+  .bm .pill{background:var(--amber-soft);color:var(--amber)}
+  .events td.time{font-family:var(--mono);font-size:.92rem}
+  .events td.height{text-align:right;font-weight:600}
+  .events tr.is-next td{background:var(--teal-soft)}
+  .events tr.is-next td:first-child{border-radius:10px 0 0 10px}
+  .events tr.is-next td:last-child{border-radius:0 10px 10px 0}
+
+  /* ---------- month ---------- */
+  .month .mhead{
+    display:grid;grid-template-columns:64px 1fr;gap:12px;
+    font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft);
+    padding:0 6px 8px;border-bottom:1px solid var(--line);
+  }
+  .mrow{
+    display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;
+    width:100%;background:none;border:0;border-bottom:1px solid var(--line);
+    padding:9px 6px;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  }
+  .mrow:last-child{border-bottom:0}
+  .mrow:hover{background:var(--teal-soft)}
+  .mrow.sel{background:var(--teal-soft)}
+  .mday{text-align:center;line-height:1.15}
+  .mday .dow{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-soft)}
+  .mday .dnum{display:inline-block;min-width:30px;padding:1px 0;border-radius:8px;font-family:var(--serif);font-size:1.08rem}
+  .mrow.today .dnum{background:var(--teal);color:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:5px 14px}
+  .chip{display:inline-flex;align-items:baseline;gap:5px;font-family:var(--mono);font-size:.78rem}
+  .chip .t{color:var(--ink-soft)}
+  .chip .h{font-weight:600}
+  .chip.pm .h{color:var(--teal)}
+  .chip.bm .h{color:var(--amber)}
+  .legend{display:flex;gap:18px;margin-top:12px;font-size:.72rem;color:var(--ink-soft)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .legend .pm i{background:var(--teal)}
+  .legend .bm i{background:var(--amber)}
+
+  /* ---------- footer ---------- */
+  footer{margin:30px auto 54px;color:var(--ink-soft);font-size:.78rem}
+  footer p{margin:5px 0}
+  footer a{color:var(--teal);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  .notice{
+    margin:0 0 16px;padding:12px 16px;border-radius:12px;
+    background:var(--amber-soft);color:var(--ink);font-size:.84rem;
+  }
+
+  @media (max-width:700px){
+    .now-card{grid-template-columns:1fr;gap:18px;padding:22px}
+    .next{border-left:0;border-top:1px solid rgba(255,255,255,.14);padding-left:0;padding-top:16px;min-height:0}
+    .site-head .wrap{align-items:flex-start;flex-direction:column;gap:10px}
+    .station{text-align:left}
+    .daybar{flex-wrap:wrap}
+    .daybar h2{order:-1;flex-basis:100%;text-align:left;font-size:1.02rem;margin-bottom:2px}
+    .datepick{flex:1;max-width:none}
+    .chip{font-size:.72rem}
+    .chips{gap:4px 10px}
+  }
+  @media print{
+    body{background:#fff}
+    .site-head{background:#fff;color:#000;padding:0 0 12px}
+    .site-head .wrap{display:block}
+    .place,.station,.station b{color:#333 !important}
+    .station{text-align:left}
+    .mark circle{stroke:#999}
+    .hint,.stats,.legend{color:#444}
+    .waves,.tabs,.daybar,.ghost,.todaybtn,.now-card{display:none !important}
+    .card{border:0;box-shadow:none;padding:0;margin:0}
+    .mrow{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="21" fill="none" stroke="rgba(246,241,227,.28)"/>
+        <path d="M8 25c3.6 0 3.6-3.6 7.2-3.6s3.6 3.6 7.2 3.6 3.6-3.6 7.2-3.6 3.6 3.6 7.2 3.6" fill="none" stroke="#6fc3c9" stroke-width="2" stroke-linecap="round"/>
+        <path d="M8 31c3.6 0 3.6-3.6 7.2-3.6s3.6 3.6 7.2 3.6 3.6-3.6 7.2-3.6 3.6 3.6 7.2 3.6" fill="none" stroke="rgba(246,241,227,.45)" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Tábua de Maré</h1>
+        <p class="place">Paranaguá · Paraná · Brasil</p>
+      </div>
+    </div>
+    <div class="station">
+      <div>Estação <b>60132</b></div>
+      <div>Porto de Paranaguá — Cais Oeste</div>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 900 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 96 C 120 60, 220 132, 340 104 S 580 56, 700 92 S 860 120, 900 96 L900 160 L0 160 Z"/>
+    <path d="M0 118 C 150 88, 260 148, 400 122 S 640 84, 780 116 S 880 134, 900 122 L900 160 L0 160 Z"/>
+  </svg>
+</header>
+
+<main class="wrap">
+
+  <section class="now-card" aria-label="Maré agora">
+    <div>
+      <p class="eyebrow">Agora · altura do mar</p>
+      <div class="now-height"><span id="nowHeight">—</span><span class="unit">m</span></div>
+      <p class="trend" id="nowTrend">—</p>
+      <p class="now-date" id="nowDate">—</p>
+    </div>
+    <div class="next">
+      <p class="eyebrow">Próximo evento</p>
+      <p class="next-type" id="nextType">—</p>
+      <p class="next-time"><span id="nextTime">—</span><span class="next-height" id="nextHeight"></span></p>
+      <p class="countdown" id="nextCount"></p>
+    </div>
+  </section>
+
+  <div id="notice" class="notice" hidden></div>
+
+  <nav class="tabs" role="tablist" aria-label="Visão">
+    <button class="tab" role="tab" id="tabDay" data-tab="day" aria-selected="true" aria-controls="dayView">Dia</button>
+    <button class="tab" role="tab" id="tabMonth" data-tab="month" aria-selected="false" aria-controls="monthView">Mês</button>
+  </nav>
+
+  <section id="dayView" class="view" role="tabpanel" aria-labelledby="tabDay">
+    <div class="daybar">
+      <button class="navbtn" id="prevDay" aria-label="Dia anterior">‹</button>
+      <h2 id="dayTitle">—</h2>
+      <input class="datepick" type="date" id="datePick" aria-label="Escolher data">
+      <button class="navbtn" id="nextDay" aria-label="Dia seguinte">›</button>
+      <button class="todaybtn" id="todayBtn">Hoje</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Curva do dia</h3>
+        <span class="hint">metros · hora local (BRT)</span>
+      </div>
+      <div id="chart"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Preamares e baixamares</h3>
+        <button class="ghost" id="csvBtn">Baixar CSV</button>
+      </div>
+      <table class="events" id="eventTable">
+        <thead>
+          <tr><th>Evento</th><th>Hora</th><th style="text-align:right">Altura</th></tr>
+        </thead>
+        <tbody id="eventBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="monthView" class="view" role="tabpanel" aria-labelledby="tabMonth" hidden>
+    <div class="daybar">
+      <button class="navbtn" id="prevMonth" aria-label="Mês anterior">‹</button>
+      <h2 id="monthLabel">—</h2>
+      <button class="navbtn" id="nextMonth" aria-label="Mês seguinte">›</button>
+      <button class="ghost" id="csvMonthBtn">CSV do mês</button>
+    </div>
+
+    <div class="card month">
+      <div class="mhead"><span>Dia</span><span>Marés do dia</span></div>
+      <div id="monthRows"></div>
+    </div>
+    <div class="legend">
+      <span class="pm"><i></i>preamar</span>
+      <span class="bm"><i></i>baixamar</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p><strong>Fonte:</strong> Centro de Hidrografia da Marinha (CHM/DHN) — Tábua de Marés 2026–2027, estação 60132 (Porto de Paranaguá — Cais Oeste). <a href="https://www.marinha.mil.br/chm/tabuas-de-mare" rel="noopener">marinha.mil.br/chm</a></p>
+  <p>Horários em hora local de Brasília (BRT, UTC−3), referidos ao zero da tábua. Nível médio da estação: 0,986 m. Micro-extremos inferiores a 5 cm foram suprimidos da lista.</p>
+  <p>Página estática, funciona offline — não substitui a tábua oficial para navegação.</p>
+  <p>Dados embutidos em <span id="built">—</span>.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const DATA = __TIDE_DATA__;
+
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, "0");
+  const fmt = (v) => v.toFixed(2).replace(".", ",");
+  const MONTHS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  const DOW = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+  const DOW_SHORT = ["dom","seg","ter","qua","qui","sex","sáb"];
+  const MONTHS_SHORT = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+
+  // ---- decode compact data ------------------------------------------------
+  const dec = (s, i, w) => parseInt(s.slice(i * w, i * w + w), 36);
+  const S = (() => {
+    const t = DATA.samples.t, h = DATA.samples.h, out = [];
+    let m = 0;
+    for (let i = 0; i < t.length / 2; i++) { m += dec(t, i, 2); out.push([m, dec(h, i, 2) - 50]); }
+    return out;
+  })();
+  const E = (() => {
+    const t = DATA.extremes.t, h = DATA.extremes.h, k = DATA.extremes.k, out = [];
+    for (let i = 0; i < t.length / 4; i++) out.push({ min: dec(t, i, 4), cm: dec(h, i, 2) - 50, type: k[i] });
+    return out;
+  })();
+
+  // ---- time helpers (everything displayed in BRT, fixed UTC-3) ----------
+  const BASE = Date.UTC(2026, 11, 1, 0, 0, 0); // wall clock: 2026-12-01 00:00 BRT
+  const MIN = 60000, DAY = 86400000;
+  const ms = (min) => BASE + min * MIN;
+  const keyOf = (min) => {
+    const d = new Date(ms(min));
+    return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+  };
+  const keyOfMs = (t) => keyOf((t - BASE) / MIN);
+  const keyToMs = (k) => { const [y, m, d] = k.split("-").map(Number); return Date.UTC(y, m - 1, d, 0, 0, 0); };
+  const hhmm = (min) => { const d = new Date(ms(min)); return pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()); };
+  const FIRST = keyOf(0);
+  const LAST = keyOf(DATA.lastMinute);
+  const LAST_MS = keyToMs(LAST);
+  const todayKey = () => {
+    const d = new Date(Date.now() - 3 * 3600000);
+    return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+  };
+  const longDate = (k) => {
+    const [y, m, d] = k.split("-").map(Number);
+    return DOW[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] + ", " + d + " de " + MONTHS[m - 1] + " de " + y;
+  };
+  const monthKey = (k) => k.slice(0, 7);
+
+  function heightAt(min) {
+    if (min <= S[0][0]) return S[0][1] / 100;
+    const last = S[S.length - 1];
+    if (min >= last[0]) return last[1] / 100;
+    let lo = 0, hi = S.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (S[mid][0] <= min) lo = mid; else hi = mid;
+    }
+    const [t0, h0] = S[lo], [t1, h1] = S[hi];
+    return (h0 + (h1 - h0) * (min - t0) / (t1 - t0)) / 100;
+  }
+
+  // ---- chart -------------------------------------------------------------
+  const YMIN = -0.6, YMAX = 2.4;
+  function chartGeom() {
+    const mobile = window.innerWidth < 560;
+    return mobile
+      ? { W: 420, H: 300, L: 38, R: 12, T: 16, B: 28, fs: 12.5, ticks: [0, 1, 2] }
+      : { W: 760, H: 330, L: 48, R: 16, T: 18, B: 30, fs: 10.5, ticks: [-0.5, 0, 0.5, 1, 1.5, 2] };
+  }
+  let geom = null;
+
+  function chartSVG(key) {
+    const G = chartGeom();
+    const X = (m) => G.L + (m / 1440) * (G.W - G.L - G.R);
+    const Y = (h) => G.T + (YMAX - h) / (YMAX - YMIN) * (G.H - G.T - G.B);
+    const startMin = (keyToMs(key) - BASE) / MIN;
+
+    const pts = [];
+    for (let m = 0; m <= 1440; m += 5) pts.push([X(m), Y(heightAt(startMin + m))]);
+    const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+    const area = line + " L" + X(1440).toFixed(1) + "," + Y(YMIN).toFixed(1) + " L" + X(0).toFixed(1) + "," + Y(YMIN).toFixed(1) + " Z";
+
+    let grid = "";
+    G.ticks.forEach((v) => {
+      const y = Y(v);
+      grid += '<line x1="' + G.L + '" y1="' + y.toFixed(1) + '" x2="' + (G.W - G.R) + '" y2="' + y.toFixed(1) + '"' + (v === 0 ? ' class="zero"' : "") + "/>";
+      grid += '<text x="' + (G.L - 7) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="' + G.fs + '">' + fmt(v) + "</text>";
+    });
+    for (let h = 0; h <= 24; h += 6) {
+      const x = X(h * 60);
+      grid += '<line class="vline" x1="' + x.toFixed(1) + '" y1="' + G.T + '" x2="' + x.toFixed(1) + '" y2="' + (G.H - G.B) + '"/>';
+      grid += '<text x="' + x.toFixed(1) + '" y="' + (G.H - 7) + '" text-anchor="middle" font-size="' + G.fs + '">' + h + "h</text>";
+    }
+
+    const dots = E.filter((e) => keyOf(e.min) === key).map((e) => {
+      const x = X(e.min - startMin), y = Y(e.cm / 100);
+      const label = (e.type === "P" ? "Preamar" : "Baixamar") + " " + hhmm(e.min) + " · " + fmt(e.cm / 100) + " m";
+      return '<circle class="ev-dot ' + (e.type === "P" ? "pm" : "bm") + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5"><title>' + label + "</title></circle>";
+    }).join("");
+
+    const nowT = Date.now() - 3 * 3600000;
+    let nowMark = "";
+    if (nowT >= ms(startMin) && nowT < ms(startMin + 1440)) {
+      const m = (nowT - BASE) / MIN - startMin;
+      const x = X(m), y = Y(heightAt(startMin + m));
+      nowMark = '<g id="nowMark"><line class="nowline" x1="' + x.toFixed(1) + '" y1="' + G.T + '" x2="' + x.toFixed(1) + '" y2="' + (G.H - G.B) + '"/>' +
+                '<circle class="nowdot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4"/></g>';
+    }
+
+    geom = { G: G, startMin: startMin };
+
+    return '<svg viewBox="0 0 ' + G.W + " " + G.H + '" role="img" aria-label="Curva da maré em ' + longDate(key) + '">' +
+      '<defs><linearGradient id="tideGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="currentColor" stop-opacity=".22"/>' +
+      '<stop offset="1" stop-color="currentColor" stop-opacity="0"/>' +
+      "</linearGradient></defs>" +
+      '<g class="grid">' + grid + "</g>" +
+      '<path class="area" d="' + area + '"/>' +
+      '<path class="line" d="' + line + '"/>' +
+      '<g class="events">' + dots + "</g>" + nowMark +
+      "</svg>";
+  }
+
+  function positionNowMarker() {
+    const g = $("nowMark");
+    if (!g || !geom) return;
+    const G = geom.G;
+    const X = (m) => G.L + (m / 1440) * (G.W - G.L - G.R);
+    const Y = (h) => G.T + (YMAX - h) / (YMAX - YMIN) * (G.H - G.T - G.B);
+    const m = (Date.now() - 3 * 3600000 - BASE) / MIN - geom.startMin;
+    if (m < 0 || m > 1440) { g.remove(); return; }
+    const x = X(m), y = Y(heightAt(geom.startMin + m));
+    g.querySelector("line").setAttribute("x1", x.toFixed(1));
+    g.querySelector("line").setAttribute("x2", x.toFixed(1));
+    const c = g.querySelector("circle");
+    c.setAttribute("cx", x.toFixed(1));
+    c.setAttribute("cy", y.toFixed(1));
+  }
+
+  // ---- state -------------------------------------------------------------
+  const state = { key: null, month: null, tab: "day" };
+  const datePick = $("datePick"), dayTitle = $("dayTitle"), chart = $("chart"),
+        statsEl = $("stats"), eventBody = $("eventBody"), monthRowsEl = $("monthRows"),
+        monthLabel = $("monthLabel"), prevMonth = $("prevMonth"), nextMonth = $("nextMonth"),
+        prevDay = $("prevDay"), nextDay = $("nextDay"), todayBtn = $("todayBtn"),
+        notice = $("notice");
+
+  function dayEvents(key) { return E.filter((e) => keyOf(e.min) === key); }
+
+  function renderDay(key) {
+    state.key = key;
+    datePick.value = key;
+    dayTitle.textContent = window.innerWidth < 560
+      ? (Number(key.slice(8, 10)) + " " + MONTHS_SHORT[Number(key.slice(5, 7)) - 1] + " " + key.slice(0, 4))
+      : longDate(key);
+    todayBtn.disabled = (key === todayKey());
+    chart.innerHTML = chartSVG(key);
+
+    const evs = dayEvents(key);
+    const hs = evs.map((e) => e.cm / 100);
+    statsEl.innerHTML = hs.length
+      ? "<span>Amplitude <b>" + fmt(Math.max(...hs) - Math.min(...hs)) + " m</b></span>" +
+        "<span>Máxima <b>" + fmt(Math.max(...hs)) + " m</b></span>" +
+        "<span>Mínima <b>" + fmt(Math.min(...hs)) + " m</b></span>"
+      : "";
+
+    const nowT = Date.now() - 3 * 3600000;
+    const nextEv = evs.find((e) => ms(e.min) > nowT);
+    eventBody.innerHTML = evs.length
+      ? evs.map((e) => {
+          const isNext = nextEv && e.min === nextEv.min;
+          return '<tr class="' + (e.type === "P" ? "pm" : "bm") + (isNext ? " is-next" : "") + '">' +
+            '<td><span class="name"><span class="pill">' + (e.type === "P" ? "▲" : "▼") + "</span>" +
+            (e.type === "P" ? "Preamar" : "Baixamar") + "</span></td>" +
+            '<td class="time">' + hhmm(e.min) + "</td>" +
+            '<td class="height">' + fmt(e.cm / 100) + " m</td></tr>";
+        }).join("")
+      : '<tr><td colspan="3" style="color:var(--ink-soft)">Sem eventos nesta data.</td></tr>';
+
+    updateNotice();
+  }
+
+  function updateNotice() {
+    const now = Date.now();
+    if (now < keyToMs(FIRST)) {
+      notice.hidden = false;
+      notice.textContent = "Esta tábua começa em 01/12/2026. Escolha uma data a partir daí.";
+    } else if (now >= LAST_MS + DAY) {
+      notice.hidden = false;
+      notice.textContent = "A tábua embutida termina em 31/12/2027 — as previsões ao vivo não estão disponíveis para hoje.";
+    } else {
+      notice.hidden = true;
+    }
+  }
+
+  // ---- month -------------------------------------------------------------
+  function renderMonth(y, m) {
+    state.month = { y: y, m: m };
+    monthLabel.textContent = MONTHS[m - 1] + " de " + y;
+    prevMonth.disabled = (y === 2026 && m === 12);
+    nextMonth.disabled = (y === 2027 && m === 12);
+    const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    let html = "";
+    for (let d = 1; d <= days; d++) {
+      const key = y + "-" + pad(m) + "-" + pad(d);
+      const t = keyToMs(key);
+      if (t < keyToMs(FIRST) || t > LAST_MS) continue;
+      const chips = dayEvents(key).map((e) =>
+        '<span class="chip ' + (e.type === "P" ? "pm" : "bm") + '"><span class="t">' + hhmm(e.min) +
+        '</span><span class="h">' + fmt(e.cm / 100) + "</span></span>").join("");
+      const cls = [key === todayKey() ? "today" : "", key === state.key ? "sel" : ""].filter(Boolean).join(" ");
+      html += '<button class="mrow ' + cls + '" data-key="' + key + '">' +
+        '<span class="mday"><span class="dow">' + DOW_SHORT[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] +
+        '</span><span class="dnum">' + d + "</span></span>" +
+        '<span class="chips">' + chips + "</span></button>";
+    }
+    monthRowsEl.innerHTML = html;
+  }
+
+  // ---- live panel --------------------------------------------------------
+  function renderNow() {
+    const now = Date.now() - 3 * 3600000;
+    const inRange = now >= keyToMs(FIRST) && now < LAST_MS + DAY;
+    const d = new Date(now);
+    $("nowDate").textContent = inRange
+      ? DOW[d.getUTCDay()] + ", " + d.getUTCDate() + " de " + MONTHS[d.getUTCMonth()] + " · " + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + " BRT"
+      : "fora do período desta tábua";
+
+    if (!inRange) {
+      $("nowHeight").textContent = "—";
+      $("nowTrend").textContent = "sem dado ao vivo";
+      $("nowTrend").className = "trend flat";
+      $("nextType").textContent = "—";
+      $("nextTime").textContent = "—";
+      $("nextHeight").textContent = "";
+      $("nextCount").textContent = "Dados de " + FIRST + " a " + LAST;
+      return;
+    }
+
+    const nm = (now - BASE) / MIN;
+    const h = heightAt(nm), hPrev = heightAt(nm - 10);
+    $("nowHeight").textContent = fmt(h);
+    const dh = h - hPrev;
+    const trend = $("nowTrend");
+    trend.textContent = Math.abs(dh) < 0.005 ? "maré estável" : dh > 0 ? "subindo" : "descendo";
+    trend.className = "trend " + (Math.abs(dh) < 0.005 ? "flat" : dh > 0 ? "up" : "down");
+
+    const ev = E.find((e) => ms(e.min) > now);
+    if (ev) {
+      $("nextType").textContent = ev.type === "P" ? "Preamar" : "Baixamar";
+      $("nextTime").textContent = hhmm(ev.min);
+      $("nextHeight").textContent = fmt(ev.cm / 100) + " m";
+      const mins = Math.round((ms(ev.min) - now) / MIN);
+      $("nextCount").textContent = mins < 60 ? "em " + mins + " min" : "em " + Math.floor(mins / 60) + " h " + pad(mins % 60) + " min";
+    } else {
+      $("nextType").textContent = "—";
+      $("nextTime").textContent = "—";
+      $("nextHeight").textContent = "";
+      $("nextCount").textContent = "fim da tábua";
+    }
+  }
+
+  // ---- tabs, navigation, hash -------------------------------------------
+  const tabs = Array.from(document.querySelectorAll(".tab"));
+
+  function setTab(t) {
+    state.tab = t;
+    $("dayView").hidden = t !== "day";
+    $("monthView").hidden = t !== "month";
+    tabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+    if (t === "month") {
+      if (!state.month || monthKey(state.key) !== state.month.y + "-" + pad(state.month.m)) {
+        const [y, m] = monthKey(state.key).split("-").map(Number);
+        renderMonth(y, m);
+      }
+      writeHash();
+    } else {
+      writeHash();
+    }
+  }
+
+  function openDay(key) {
+    if (key < FIRST) key = FIRST;
+    if (key > LAST) key = LAST;
+    renderDay(key);
+    setTab("day");
+  }
+
+  function writeHash() {
+    const h = state.tab === "month" && state.month
+      ? "#m=" + state.month.y + "-" + pad(state.month.m)
+      : "#d=" + state.key;
+    history.replaceState(null, "", h);
+  }
+
+  function readHash() {
+    const m = location.hash.match(/^#([dm])=(\d{4}-\d{2}(?:-\d{2})?)$/);
+    if (!m) return;
+    if (m[1] === "d") {
+      openDay(m[2]);
+    } else {
+      const [y, mo] = m[2].split("-").map(Number);
+      if (y === 2026 && mo === 12 || y === 2027) {
+        const key = y + "-" + pad(mo) + "-01";
+        renderDay(key < FIRST ? FIRST : key);
+        renderMonth(y, mo);
+        setTab("month");
+      }
+    }
+  }
+
+  // ---- CSV ---------------------------------------------------------------
+  function csv(rows, name) {
+    const text = "\ufeff" + rows.map((r) => r.join(";")).join("\r\n");
+    const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function dayCSV(key) {
+    const rows = [["Data", "Hora", "Evento", "Altura (m)"]];
+    dayEvents(key).forEach((e) => rows.push([key, hhmm(e.min), e.type === "P" ? "Preamar" : "Baixamar", fmt(e.cm / 100)]));
+    csv(rows, "mare-paranagua-" + key + ".csv");
+  }
+
+  function monthCSV(y, m) {
+    const rows = [["Data", "Hora", "Evento", "Altura (m)"]];
+    const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    for (let d = 1; d <= days; d++) {
+      const key = y + "-" + pad(m) + "-" + pad(d);
+      if (keyToMs(key) < keyToMs(FIRST) || keyToMs(key) > LAST_MS) continue;
+      dayEvents(key).forEach((e) => rows.push([key, hhmm(e.min), e.type === "P" ? "Preamar" : "Baixamar", fmt(e.cm / 100)]));
+    }
+    csv(rows, "mare-paranagua-" + y + "-" + pad(m) + ".csv");
+  }
+
+  // ---- wiring ------------------------------------------------------------
+  datePick.min = FIRST;
+  datePick.max = LAST;
+  $("built").textContent = DATA.built.split("-").reverse().join("/");
+
+  tabs.forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+
+  datePick.addEventListener("change", () => { if (datePick.value) openDay(datePick.value); });
+
+  prevDay.addEventListener("click", () => {
+    const t = keyToMs(state.key) - DAY;
+    if (t >= keyToMs(FIRST)) openDay(keyOfMs(t));
+  });
+  nextDay.addEventListener("click", () => {
+    const t = keyToMs(state.key) + DAY;
+    if (t <= LAST_MS) openDay(keyOfMs(t));
+  });
+  todayBtn.addEventListener("click", () => {
+    const k = todayKey();
+    openDay(k < FIRST ? FIRST : k > LAST ? LAST : k);
+  });
+
+  prevMonth.addEventListener("click", () => {
+    let { y, m } = state.month;
+    m--; if (m < 1) { m = 12; y--; }
+    renderMonth(y, m);
+    writeHash();
+  });
+  nextMonth.addEventListener("click", () => {
+    let { y, m } = state.month;
+    m++; if (m > 12) { m = 1; y++; }
+    renderMonth(y, m);
+    writeHash();
+  });
+
+  monthRowsEl.addEventListener("click", (ev) => {
+    const b = ev.target.closest(".mrow");
+    if (b) openDay(b.dataset.key);
+  });
+
+  $("csvBtn").addEventListener("click", () => dayCSV(state.key));
+  $("csvMonthBtn").addEventListener("click", () => monthCSV(state.month.y, state.month.m));
+
+  window.addEventListener("hashchange", readHash);
+
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      renderDay(state.key);
+      if (state.tab === "month" && state.month) renderMonth(state.month.y, state.month.m);
+    }, 150);
+  });
+
+  // ---- boot --------------------------------------------------------------
+  const k = todayKey();
+  const startKey = (k < FIRST) ? FIRST : (k > LAST ? LAST : k);
+  renderDay(startKey);
+  renderMonth(Number(monthKey(startKey).slice(0, 4)), Number(monthKey(startKey).slice(5, 7)));
+  renderNow();
+  if (location.hash) readHash();
+  else writeHash();
+
+  setInterval(() => {
+    renderNow();
+    if (state.tab === "day" && state.key === todayKey()) positionNowMarker();
+    if (state.tab === "month") {
+      const rows = monthRowsEl.querySelectorAll(".mrow");
+      rows.forEach((r) => r.classList.toggle("today", r.dataset.key === todayKey()));
+    }
+  }, 30000);
+})();
+</script>
+
+</body>
+</html>
