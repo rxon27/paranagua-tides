@@ -137,6 +137,14 @@ def main() -> None:
     for (t, h), (m, cm) in zip(samples, decoded):
         assert int(round((t - BASE).total_seconds() / 60)) == m
         worst = max(worst, abs(h * 100 - cm))
+
+    # extremes round-trip
+    for i, (t, h, k) in enumerate(extremes):
+        m = int(data["extremes"]["t"][4 * i:4 * i + 4], 36)
+        c = int(data["extremes"]["h"][2 * i:2 * i + 2], 36) - 50
+        assert m == int(round((t - BASE).total_seconds() / 60)), (i, m)
+        assert c == int(round(h * 100)), (i, c)
+        assert data["extremes"]["k"][i] == k[0], i
     print(f"samples {len(samples):,}  extremes {len(extremes):,}  "
           f"last minute {last_min:,} (~{last_min/1440:.0f} days)  max cm round-trip {worst:.0f}")
 
