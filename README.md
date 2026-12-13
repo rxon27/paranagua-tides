@@ -19,7 +19,13 @@ predictions published by the Brazilian Navy (DHN/CHM).
 - Month view: the classic tide table — every day of the month with its events;
   click a day to open its curve. CSV export for the day or the month.
 - Deep links: `#d=2027-03-04` (day) and `#m=2027-03` (month).
-- Light/dark themes, phone layout, print stylesheet.
+- Light theme by default, with a sun/moon toggle in the header (choice saved in
+  `localStorage`; the OS dark preference does not override it).
+- Phone layout down to 320 px: the chart is drawn at the container's real pixel
+  width, so axis labels stay legible instead of shrinking; 44 px tap targets;
+  16 px date field (no iOS focus zoom); no horizontal scroll.
+- Print stylesheet: prints the month table with its title, without controls or
+  highlight bands.
 
 Coverage: **2026-12-01 → 2027-12-31**, all times BRT (UTC−3), heights in metres
 above chart datum (zero da tábua). Station mean level: 0.9864 m.
