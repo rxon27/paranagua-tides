@@ -100,8 +100,8 @@
   /* ---------- hero (Agora | Próxima) ---------- */
   .hero{
     flex:none;display:grid;
-    grid-template-columns:1.06fr .94fr;
-    grid-template-areas:"la lb" "va vb" "sa sb";
+    grid-template-columns:1fr 34px 1fr;
+    grid-template-areas:"la mid lb" "va mid vb" "sa mid sb";
     align-items:end;
     padding:11px 16px 10px;
     border-bottom:1px solid var(--line);
@@ -112,7 +112,8 @@
   .hero .vb{grid-area:vb}
   .hero .sa{grid-area:sa}
   .hero .sb{grid-area:sb}
-  .hero .lb,.hero .vb,.hero .sb{border-left:1px solid var(--line);padding-left:16px}
+  .hero .mid{grid-area:mid;align-self:stretch;position:relative;display:flex;align-items:center;justify-content:center}
+  .hero .mid::before{content:"";position:absolute;top:1px;bottom:1px;left:50%;width:1px;background:var(--line);transform:translateX(-50%)}
   .lab{font-size:.56rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
   .big{
     font-family:var(--serif);font-size:2.9rem;line-height:.9;letter-spacing:-.01em;
@@ -123,12 +124,17 @@
   .nval .nt{font-family:var(--serif);font-size:.84rem;font-weight:400;color:var(--soft);margin-right:3px}
   .sub{display:flex;align-items:center;gap:6px;padding-top:5px;font-size:.68rem;color:var(--soft);white-space:nowrap;overflow:hidden}
   .sub .tm{font-family:var(--mono);font-size:.62rem}
-  .trend{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;color:var(--amber)}
-  .trend.up{color:var(--teal)}
-  .trend.flat{color:var(--soft)}
-  .trend::before{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid currentColor}
-  .trend.up::before{border-top:0;border-bottom:6px solid currentColor}
-  .trend.flat::before{width:7px;height:1.5px;border:0;background:currentColor}
+  .trend{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--amber-soft);color:var(--amber);position:relative;z-index:1}
+  .trend.up{background:var(--teal-soft);color:var(--teal)}
+  .trend.flat{background:var(--card);color:var(--soft)}
+  .trend::before{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid currentColor;transform:translateY(1px)}
+  .trend.up::before{border-top:0;border-bottom:6px solid currentColor;transform:translateY(-1px)}
+  .trend.flat::before{width:7px;height:1.5px;border:0;background:currentColor;transform:none}
+  .trend[hidden]{display:none}
+  .dir{font-weight:600}
+  .dir.up{color:var(--teal)}
+  .dir.down{color:var(--amber)}
+  .dir.flat{color:var(--soft)}
 
   /* ---------- chart ---------- */
   .chartbox{flex:1;min-height:140px;position:relative;overflow:hidden}
@@ -240,8 +246,7 @@
   .printonly{display:none}
 
   @media (max-width:360px){
-    .hero{padding:10px 12px 9px}
-    .hero .lb,.hero .vb,.hero .sb{padding-left:12px}
+    .hero{padding:10px 12px 9px;grid-template-columns:1fr 28px 1fr}
     .big{font-size:2.55rem}
     .nval{font-size:.98rem}
     .big small{font-size:.32em}
@@ -305,6 +310,7 @@
       <div class="nval vb"><span class="nt" id="nextType">—</span> <span id="nextTime">—</span></div>
       <div class="sub sa" id="subA"></div>
       <div class="sub sb" id="nextSub"></div>
+      <div class="mid"><span class="trend" id="trendMark" hidden aria-hidden="true"></span></div>
     </section>
 
     <div class="chartbox" id="chartBox"><div id="chart" role="img" aria-label="Curva da maré do dia"></div></div>
@@ -591,6 +597,7 @@
     $("heroLabA").textContent = isToday ? "Agora" : "Máxima";
     $("heroLabB").textContent = isToday ? "Próxima" : "Mínima";
     if (isToday) { renderLive(); return; }
+    $("trendMark").hidden = true;
 
     const evs = dayEvents(state.key);
     if (!evs.length) {
@@ -616,6 +623,7 @@
     const now = nowWall();
     const inRange = now >= keyToMs(FIRST) && now < LAST_MS + DAY;
     if (!inRange) {
+      $("trendMark").hidden = true;
       $("nowHeight").textContent = "—";
       $("subA").textContent = "fora do período";
       $("nextType").textContent = "";
@@ -630,7 +638,11 @@
     const dh = h - hPrev;
     const txt = Math.abs(dh) < 0.005 ? "estável" : dh > 0 ? "subindo" : "descendo";
     const cls = Math.abs(dh) < 0.005 ? "flat" : dh > 0 ? "up" : "down";
-    $("subA").innerHTML = '<span class="trend ' + cls + '">' + txt + '</span><span class="tm">· ' +
+    const mark = $("trendMark");
+    mark.className = "trend " + cls;
+    mark.hidden = false;
+    mark.title = txt;
+    $("subA").innerHTML = '<span class="dir ' + cls + '">' + txt + '</span><span class="tm">· ' +
       pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + " BRT</span>";
 
     const ev = E.find((e) => ms(e.min) > now);
