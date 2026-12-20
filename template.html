@@ -28,7 +28,7 @@
     --amber-soft:#f4e6cf;
 
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   }
   :root[data-theme="dark"]{
@@ -52,7 +52,7 @@
   }
   *{box-sizing:border-box}
   [hidden]{display:none !important}
-  html{background:var(--paper);-webkit-text-size-adjust:100%}
+  html{background:var(--paper);-webkit-text-size-adjust:100%;font-size:19px}
   body{
     margin:0 auto;
     width:100%;
@@ -64,24 +64,27 @@
     background:var(--paper);
     color:var(--ink);
     font-family:var(--sans);
+    font-weight:600;
     line-height:1.45;
     -webkit-font-smoothing:antialiased;
   }
 
   /* ---------- header ---------- */
   .site-head{
-    flex:none;height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:0 14px;border-bottom:1px solid var(--head-line);
+    flex:none;position:relative;display:flex;align-items:center;justify-content:center;
+    padding:9px 44px 8px;border-bottom:1px solid var(--head-line);
     background:var(--head-bg);color:var(--head-ink);
   }
-  .brand{display:flex;align-items:center;gap:9px;min-width:0}
-  .mark{width:28px;height:28px;flex:none}
+  .brand{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+  .titlerow{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+  .mark{width:30px;height:30px;flex:none}
   .mark .m-ring{stroke:var(--head-line)}
   .mark .m-wave{stroke:var(--teal)}
   .mark .m-wave2{stroke:var(--head-soft);opacity:.5}
-  h1{font-family:var(--serif);font-weight:600;font-size:1.06rem;line-height:1.02;margin:0;white-space:nowrap;color:var(--head-ink)}
-  .place{font-family:var(--mono);font-size:.53rem;letter-spacing:.09em;text-transform:uppercase;color:var(--head-soft);margin-top:2px;white-space:nowrap}
+  h1{font-family:var(--serif);font-weight:600;font-size:1.12rem;line-height:1.02;margin:0;white-space:nowrap;color:var(--head-ink)}
+  .place{font-family:var(--mono);font-size:.52rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--head-soft);margin-top:3px;white-space:nowrap}
   .themebtn{
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);
     width:34px;height:34px;flex:none;border-radius:50%;
     border:1px solid var(--head-line);background:transparent;color:var(--head-ink);
     display:grid;place-items:center;cursor:pointer;padding:0;
@@ -122,7 +125,7 @@
   }
   .big small{font-size:.34em;color:var(--soft);margin-left:4px;font-family:var(--sans);letter-spacing:.02em}
   .nval{font-family:var(--mono);font-size:1.12rem;font-weight:600;line-height:1.12;padding-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .nval .nt{display:block;font-family:var(--serif);font-size:.84rem;font-weight:400;color:var(--soft);margin-top:1px}
+  .nval .nt{display:block;font-family:var(--serif);font-size:.84rem;font-weight:600;color:var(--soft);margin-top:1px}
   .nval .nt:empty{display:none}
   .sub{display:flex;align-items:center;justify-content:center;gap:6px;padding-top:5px;font-size:.68rem;color:var(--soft);white-space:nowrap;overflow:hidden}
   .sub .tm{font-family:var(--mono);font-size:.62rem}
@@ -151,7 +154,7 @@
   .dot{stroke:var(--card);stroke-width:1.8}
   .dot.pm{fill:var(--teal)}
   .dot.bm{fill:var(--amber)}
-  .lbl{font-family:var(--mono);font-weight:600;font-size:11.5px}
+  .lbl{font-family:var(--mono);font-weight:600;font-size:14px}
   .lbl.pm{fill:var(--teal)}
   .lbl.bm{fill:var(--amber)}
   .nowline{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 4;opacity:.45}
@@ -179,6 +182,11 @@
   .tabua.dense .events td{padding:5px 16px;font-size:.86rem}
   .tabua.dense .events .pill{width:20px;height:20px;font-size:.55rem}
   .tabua.dense .events th{padding:3px 16px 5px}
+  @media (max-height:700px){
+    .tabua.dense .events td{padding:3px 16px;font-size:.8rem}
+    .tabua.dense .events th{padding:2px 16px 4px}
+    .tabua.dense .events .pill{width:18px;height:18px;font-size:.5rem}
+  }
 
   /* ---------- month ---------- */
   .mcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -279,15 +287,15 @@
 
 <header class="site-head">
   <div class="brand">
-    <svg class="mark" viewBox="0 0 44 44" aria-hidden="true">
-      <circle class="m-ring" cx="22" cy="22" r="21" fill="none"/>
-      <path class="m-wave" d="M8 25c3.6 0 3.6-3.6 7.2-3.6s3.6 3.6 7.2 3.6 3.6-3.6 7.2-3.6 3.6 3.6 7.2 3.6" fill="none" stroke-width="2" stroke-linecap="round"/>
-      <path class="m-wave2" d="M8 31c3.6 0 3.6-3.6 7.2-3.6s3.6 3.6 7.2 3.6 3.6-3.6 7.2-3.6 3.6 3.6 7.2 3.6" fill="none" stroke-width="1.6" stroke-linecap="round"/>
-    </svg>
-    <div>
+    <div class="titlerow">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="m-ring" cx="22" cy="22" r="21" fill="none"/>
+        <path class="m-wave" d="M8 25c3.6 0 3.6-3.6 7.2-3.6s3.6 3.6 7.2 3.6 3.6-3.6 7.2-3.6 3.6 3.6 7.2 3.6" fill="none" stroke-width="2" stroke-linecap="round"/>
+        <path class="m-wave2" d="M8 31c3.6 0 3.6-3.6 7.2-3.6s3.6 3.6 7.2 3.6 3.6-3.6 7.2-3.6 3.6 3.6 7.2 3.6" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
       <h1>Tábua de Maré</h1>
-      <p class="place">Paranaguá · PR · estação 60132</p>
     </div>
+    <p class="place">Estação Cais Oeste · Paranaguá · PR</p>
   </div>
   <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Mudar para tema escuro" title="Tema escuro">
     <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
@@ -438,7 +446,7 @@
   let geom = null;
 
   function chartSVG(key, w, h) {
-    const L = 30, R = 12, T = 24, B = 22;
+    const L = 42, R = 12, T = 26, B = 24;
     const X = (m) => L + (m / 1440) * (w - L - R);
     const Y = (v) => T + (YMAX - v) / (YMAX - YMIN) * (h - T - B);
     const startMin = (keyToMs(key) - BASE) / MIN;
@@ -453,14 +461,14 @@
     ticks.forEach((v) => {
       const y = Y(v);
       grid += '<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (w - R) + '" y2="' + y.toFixed(1) + '"' + (v === 0 ? ' class="zero"' : "") + "/>";
-      grid += '<text x="' + (L - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.4">' + fmt(v) + "</text>";
+      grid += '<text x="' + (L - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11">' + fmt(v) + "</text>";
     });
     for (let hh = 0; hh <= 24; hh += 6) {
       const x = X(hh * 60);
       const anchor = hh === 0 ? "start" : (hh === 24 ? "end" : "middle");
       const tx = hh === 0 ? x - 2 : (hh === 24 ? x + 2 : x);
       grid += '<line class="vline" x1="' + x.toFixed(1) + '" y1="' + T + '" x2="' + x.toFixed(1) + '" y2="' + (h - B) + '"/>';
-      grid += '<text x="' + tx.toFixed(1) + '" y="' + (h - 6) + '" text-anchor="' + anchor + '" font-size="9.4">' + hh + "h</text>";
+      grid += '<text x="' + tx.toFixed(1) + '" y="' + (h - 6) + '" text-anchor="' + anchor + '" font-size="11">' + hh + "h</text>";
     }
 
     const evs = E.filter((e) => keyOf(e.min) === key);
@@ -476,22 +484,22 @@
       const x = X(e.min - startMin), y = Y(e.cm / 100);
       const up = e.type === "P";
       // keep the label out of the y-axis gutter / right edge
-      let anchor = "middle", lx = x, half = 21;
-      if (x - half < L + 4) { anchor = "start"; lx = x + 7; }
-      else if (x + half > w - R - 4) { anchor = "end"; lx = x - 7; }
+      let anchor = "middle", lx = x, half = 22;
+      if (x - half < L + 4) { anchor = "start"; lx = x + 8; }
+      else if (x + half > w - R - 4) { anchor = "end"; lx = x - 8; }
       const bx1 = anchor === "start" ? lx : anchor === "end" ? lx - 2 * half : lx - half;
       const bx2 = anchor === "start" ? lx + 2 * half : anchor === "end" ? lx : lx + half;
       const cands = anchor === "middle"
-        ? (up ? [y - 13, y - 28, y - 43] : [y + 18, y + 33, y + 48])
-        : (up ? [y - 6, y - 20, y - 34] : [y + 14, y + 28, y + 42]);
+        ? (up ? [y - 15, y - 31, y - 47] : [y + 20, y + 36, y + 52])
+        : (up ? [y - 7, y - 23, y - 39] : [y + 16, y + 32, y + 48]);
       let ty = cands[0];
       for (const cy of cands) {
-        const b = { x1: bx1, x2: bx2, y1: cy - 9, y2: cy + 5 };
+        const b = { x1: bx1, x2: bx2, y1: cy - 11, y2: cy + 7 };
         if (b.y1 < T + 1 || b.y2 > h - B - 1) continue;
         const hit = boxes.some(q => !(b.x2 < q.x1 || b.x1 > q.x2 || b.y2 < q.y1 || b.y1 > q.y2));
         if (!hit) { ty = cy; break; }
       }
-      boxes.push({ x1: bx1, x2: bx2, y1: ty - 9, y2: ty + 5 });
+      boxes.push({ x1: bx1, x2: bx2, y1: ty - 11, y2: ty + 7 });
       return '<text class="lbl ' + (up ? "pm" : "bm") + '" x="' + lx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + anchor + '">' + hhmm(e.min) + "</text>";
     }).join("");
 
