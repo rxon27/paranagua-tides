@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tábua de Maré — Paranaguá, PR</title>
 <meta name="description" content="Tábua de maré de Paranaguá (PR), estação 60132 — Porto de Paranaguá, Cais Oeste. Dados oficiais DHN/CHM para 2026 e 2027, com curva do dia, preamares e baixamares.">
 <meta name="theme-color" content="#f2eee4">
@@ -13,7 +13,7 @@
     --paper:#f2eee4;
     --card:#fffdf7;
     --ink:#122a38;
-    --ink-soft:#5d6d75;
+    --soft:#5d6d75;
     --line:#ded6c6;
 
     --head-bg:#f2eee4;
@@ -21,20 +21,12 @@
     --head-soft:#5d6d75;
     --head-line:#ded6c6;
     --btn-hover:rgba(18,42,56,.06);
-    --wave:rgba(14,111,124,.07);
-
-    --hero-bg:#fffdf7;
-    --hero-ink:#122a38;
-    --hero-soft:#5d6d75;
-    --hero-line:#ded6c6;
-    --hero-shadow:0 14px 36px rgba(16,42,56,.10);
 
     --teal:#0e6f7c;
     --teal-soft:#dcecee;
     --amber:#a55f05;
     --amber-soft:#f4e6cf;
-    --shadow:0 1px 2px rgba(16,42,56,.05),0 10px 30px rgba(16,42,56,.06);
-    --radius:16px;
+
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
     --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
@@ -44,7 +36,7 @@
     --paper:#0a1218;
     --card:#101e27;
     --ink:#e9e3d4;
-    --ink-soft:#93a3ab;
+    --soft:#93a3ab;
     --line:#22333e;
 
     --head-bg:linear-gradient(150deg,#123449,#0c2534 55%);
@@ -52,268 +44,223 @@
     --head-soft:#9db2b8;
     --head-line:rgba(255,255,255,.10);
     --btn-hover:rgba(255,255,255,.10);
-    --wave:rgba(255,255,255,.045);
-
-    --hero-bg:linear-gradient(155deg,#153c50,#0c2534);
-    --hero-ink:#f6f1e3;
-    --hero-soft:#a9bfc3;
-    --hero-line:rgba(255,255,255,.14);
-    --hero-shadow:0 18px 44px rgba(7,24,34,.22);
 
     --teal:#58b9c2;
     --teal-soft:#0f2e35;
     --amber:#dfa45c;
     --amber-soft:#2b2214;
-    --shadow:none;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  [hidden]{display:none !important}
+  html{background:var(--paper);-webkit-text-size-adjust:100%}
   body{
-    margin:0;
-    background:
-      radial-gradient(1100px 500px at 85% -10%, rgba(14,111,124,.05), transparent 60%),
-      var(--paper);
+    margin:0 auto;
+    width:100%;
+    max-width:520px;
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    background:var(--paper);
     color:var(--ink);
     font-family:var(--sans);
-    line-height:1.5;
+    line-height:1.45;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{width:min(980px,100% - 40px);margin-inline:auto}
 
   /* ---------- header ---------- */
   .site-head{
-    position:relative;
-    background:var(--head-bg);
-    color:var(--head-ink);
-    padding:30px 0 56px;
-    border-bottom:1px solid var(--head-line);
-    overflow:hidden;
+    flex:none;height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:0 14px;border-bottom:1px solid var(--head-line);
+    background:var(--head-bg);color:var(--head-ink);
   }
-  .site-head .wrap{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-  .brand{display:flex;align-items:center;gap:14px}
-  .mark{width:44px;height:44px;flex:none}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .mark{width:28px;height:28px;flex:none}
   .mark .m-ring{stroke:var(--head-line)}
   .mark .m-wave{stroke:var(--teal)}
   .mark .m-wave2{stroke:var(--head-soft);opacity:.5}
-  h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.55rem,3.4vw,2.15rem);line-height:1.1;margin:0;letter-spacing:.005em;color:var(--head-ink)}
-  .place{margin:3px 0 0;font-size:.92rem;color:var(--head-soft)}
-  .head-right{display:flex;align-items:center;gap:18px}
-  .station{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.13em;color:var(--head-soft);text-align:right;line-height:1.7}
-  .station b{color:var(--head-ink);font-weight:500}
+  h1{font-family:var(--serif);font-weight:600;font-size:1.06rem;line-height:1.02;margin:0;white-space:nowrap;color:var(--head-ink)}
+  .place{font-family:var(--mono);font-size:.53rem;letter-spacing:.09em;text-transform:uppercase;color:var(--head-soft);margin-top:2px;white-space:nowrap}
   .themebtn{
-    width:40px;height:40px;flex:none;border-radius:50%;
+    width:34px;height:34px;flex:none;border-radius:50%;
     border:1px solid var(--head-line);background:transparent;color:var(--head-ink);
     display:grid;place-items:center;cursor:pointer;padding:0;
   }
   .themebtn:hover{background:var(--btn-hover)}
-  .themebtn svg{width:18px;height:18px;display:block}
+  .themebtn svg{width:16px;height:16px;display:block}
   .themebtn .i-moon{display:none}
   :root[data-theme="dark"] .themebtn .i-sun{display:none}
   :root[data-theme="dark"] .themebtn .i-moon{display:block}
-  .waves{position:absolute;inset:auto 0 0 0;width:100%;height:96px;pointer-events:none}
-  .waves path{fill:var(--wave)}
-  .waves path + path{opacity:.6}
 
-  /* ---------- now card ---------- */
-  .now-card{
-    position:relative;
-    margin-top:-40px;
-    display:grid;
-    grid-template-columns:1.12fr .88fr;
-    gap:26px;
-    background:var(--hero-bg);
-    color:var(--hero-ink);
-    border:1px solid var(--hero-line);
-    border-radius:var(--radius);
-    padding:26px 30px 24px;
-    box-shadow:var(--hero-shadow);
-    overflow:hidden;
+  /* ---------- shell ---------- */
+  main{flex:1;min-height:0;display:flex;flex-direction:column}
+  #dayView{flex:1;min-height:0;display:flex;flex-direction:column}
+  #monthView{flex:1;min-height:0;padding:12px 12px 80px}
+
+  /* ---------- hero (Agora | Próxima) ---------- */
+  .hero{
+    flex:none;display:grid;
+    grid-template-columns:1.06fr .94fr;
+    grid-template-areas:"la lb" "va vb" "sa sb";
+    align-items:end;
+    padding:11px 16px 10px;
+    border-bottom:1px solid var(--line);
   }
-  .now-card .eyebrow{color:var(--hero-soft)}
-  .now-height{
-    font-family:var(--serif);
-    font-size:clamp(3.6rem,10vw,5.6rem);
-    line-height:.92;
-    letter-spacing:-.015em;
-    font-variant-numeric:tabular-nums lining-nums;
-    margin:6px 0 4px;
-    color:var(--hero-ink);
+  .hero .la{grid-area:la}
+  .hero .lb{grid-area:lb}
+  .hero .va{grid-area:va}
+  .hero .vb{grid-area:vb}
+  .hero .sa{grid-area:sa}
+  .hero .sb{grid-area:sb}
+  .hero .lb,.hero .vb,.hero .sb{border-left:1px solid var(--line);padding-left:16px}
+  .lab{font-size:.56rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .big{
+    font-family:var(--serif);font-size:2.9rem;line-height:.9;letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums lining-nums;padding-top:2px;
   }
-  .now-height .unit{font-size:.3em;margin-left:8px;color:var(--hero-soft);font-family:var(--sans);letter-spacing:.02em}
-  .trend{display:inline-flex;align-items:center;gap:7px;margin:2px 0 0;font-size:.95rem;color:var(--hero-soft)}
-  .trend::before{content:"";width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:8px solid currentColor;transform:translateY(-1px)}
-  .trend.down::before{border-bottom:0;border-top:8px solid currentColor;transform:translateY(1px)}
-  .trend.flat::before{width:9px;height:2px;border:0;background:currentColor}
+  .big small{font-size:.34em;color:var(--soft);margin-left:4px;font-family:var(--sans);letter-spacing:.02em}
+  .nval{font-family:var(--mono);font-size:1.12rem;font-weight:600;line-height:1.12;padding-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nval .nt{font-family:var(--serif);font-size:.84rem;font-weight:400;color:var(--soft);margin-right:3px}
+  .sub{display:flex;align-items:center;gap:6px;padding-top:5px;font-size:.68rem;color:var(--soft);white-space:nowrap;overflow:hidden}
+  .sub .tm{font-family:var(--mono);font-size:.62rem}
+  .trend{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;color:var(--amber)}
   .trend.up{color:var(--teal)}
-  .trend.down{color:var(--amber)}
-  .now-date{margin:12px 0 0;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--hero-soft)}
-  .next{border-left:1px solid var(--hero-line);padding-left:26px;display:flex;flex-direction:column;justify-content:center;min-height:150px}
-  .next-type{margin:6px 0 0;font-family:var(--serif);font-size:1.22rem;color:var(--hero-ink);opacity:.9}
-  .next-time{margin:2px 0 0;font-family:var(--mono);font-size:2.15rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--hero-ink)}
-  .next-time .next-height{font-size:.62em;color:var(--hero-soft);margin-left:8px}
-  .countdown{margin:8px 0 0;font-size:.86rem;color:var(--hero-soft)}
-  .eyebrow{margin:0;font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
-
-  /* ---------- tabs ---------- */
-  .tabs{display:flex;gap:6px;margin:26px 0 18px}
-  .tab{
-    border:0;background:transparent;color:var(--ink-soft);
-    font:inherit;font-size:.9rem;font-weight:500;
-    padding:9px 17px;border-radius:999px;cursor:pointer;
-  }
-  .tab:hover{color:var(--ink)}
-  .tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
-
-  /* ---------- bars & buttons ---------- */
-  .daybar{display:flex;align-items:center;gap:14px;margin:0 0 14px}
-  .bar-top{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
-  .bar-top h2{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bar-ctl{display:flex;align-items:center;gap:8px;flex:none}
-  .navbtn{
-    width:40px;height:40px;flex:none;border-radius:50%;
-    border:1px solid var(--line);background:var(--card);color:var(--ink);
-    font-size:1.25rem;line-height:0;cursor:pointer;
-  }
-  .navbtn:hover:not(:disabled){border-color:var(--ink-soft)}
-  .navbtn:disabled{opacity:.3;cursor:default}
-  .ghost{
-    border:1px solid var(--line);background:transparent;color:var(--ink-soft);
-    font:inherit;font-size:.78rem;padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;
-  }
-  .ghost:hover{color:var(--ink);border-color:var(--ink-soft)}
-  .datepick{
-    font:inherit;font-size:.8rem;padding:8px 10px;border:1px solid var(--line);
-    border-radius:10px;background:var(--card);color:var(--ink);
-  }
-  .todaybtn{
-    border:0;background:var(--teal-soft);color:var(--teal);
-    font:inherit;font-size:.8rem;font-weight:600;padding:10px 15px;border-radius:999px;cursor:pointer;white-space:nowrap;
-  }
-  .todaybtn:disabled{opacity:.45;cursor:default}
-
-  /* ---------- cards ---------- */
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px;
-  }
-  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-  .card-head h3{margin:0;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-  .hint{font-size:.74rem;color:var(--ink-soft)}
+  .trend.flat{color:var(--soft)}
+  .trend::before{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid currentColor}
+  .trend.up::before{border-top:0;border-bottom:6px solid currentColor}
+  .trend.flat::before{width:7px;height:1.5px;border:0;background:currentColor}
 
   /* ---------- chart ---------- */
-  #chart{color:var(--teal)}
-  #chart svg{display:block;width:100%;height:auto;overflow:visible}
+  .chartbox{flex:1;min-height:140px;position:relative;overflow:hidden}
+  #chart{position:absolute;inset:0;color:var(--teal)}
+  #chart svg{display:block;width:100%;height:100%;overflow:visible}
   .grid line{stroke:var(--line);stroke-width:1}
-  .grid line.zero{stroke:var(--ink-soft);stroke-width:1.1;opacity:.5}
-  .grid line.vline{stroke-dasharray:2 5;opacity:.7}
-  .grid text{fill:var(--ink-soft);font-family:var(--mono)}
+  .grid line.zero{stroke:var(--soft);opacity:.5}
+  .grid line.vline{stroke-dasharray:2 6;opacity:.6}
+  .grid text{fill:var(--soft);font-family:var(--mono)}
   .area{fill:url(#tideGrad)}
-  .line{fill:none;stroke:var(--teal);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
-  .ev-dot{stroke:var(--card);stroke-width:2}
-  .ev-dot.pm{fill:var(--teal)}
-  .ev-dot.bm{fill:var(--amber)}
-  .nowline{stroke:var(--ink);stroke-dasharray:3 4;stroke-width:1.1;opacity:.5}
-  .nowdot{fill:var(--card);stroke:var(--ink);stroke-width:2}
-  .stats{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:10px;padding-top:12px;border-top:1px dashed var(--line);font-size:.8rem;color:var(--ink-soft)}
-  .stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+  .line{fill:none;stroke:var(--teal);stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
+  .dot{stroke:var(--card);stroke-width:1.8}
+  .dot.pm{fill:var(--teal)}
+  .dot.bm{fill:var(--amber)}
+  .lbl{font-family:var(--mono);font-weight:600;font-size:11.5px}
+  .lbl.pm{fill:var(--teal)}
+  .lbl.bm{fill:var(--amber)}
+  .nowline{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 4;opacity:.45}
+  .nowdot{fill:var(--card);stroke:var(--ink);stroke-width:1.8}
 
-  /* ---------- events table ---------- */
+  /* ---------- tábua ---------- */
+  .tabua{flex:none;background:var(--card);border-top:1px solid var(--line)}
+  .tabua-top{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 0}
+  .tabua-top .lab{font-size:.55rem}
+  .mini{border:0;background:none;color:var(--teal);font:inherit;font-size:.58rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 2px;cursor:pointer}
   table.events{width:100%;border-collapse:collapse}
   .events th{
-    text-align:left;font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;
-    color:var(--ink-soft);font-weight:600;padding:6px 10px;border-bottom:1px solid var(--line);
+    font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);
+    font-weight:600;text-align:left;padding:4px 16px 6px;border-bottom:1px solid var(--line);
   }
-  .events td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .events td{padding:8px 16px;font-size:.9rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
   .events tr:last-child td{border-bottom:0}
-  .events .name{display:flex;align-items:center;gap:9px}
-  .pill{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:.62rem}
+  .events .name{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .pill{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:.6rem;flex:none}
   .pm .pill{background:var(--teal-soft);color:var(--teal)}
   .bm .pill{background:var(--amber-soft);color:var(--amber)}
-  .events td.time{font-family:var(--mono);font-size:.92rem}
-  .events td.height{text-align:right;font-weight:600}
+  .events td.time{font-family:var(--mono);font-size:.94rem;font-weight:600}
+  .events td.height{text-align:right;font-weight:700}
+  .events th.hh{text-align:right}
   .events tr.is-next td{background:var(--teal-soft)}
-  .events tr.is-next td:first-child{border-radius:10px 0 0 10px}
-  .events tr.is-next td:last-child{border-radius:0 10px 10px 0}
+  .events tr.is-next td:first-child{box-shadow:inset 3px 0 0 var(--teal)}
+  .tabua.dense .events td{padding:5px 16px;font-size:.86rem}
+  .tabua.dense .events .pill{width:20px;height:20px;font-size:.55rem}
+  .tabua.dense .events th{padding:3px 16px 5px}
 
   /* ---------- month ---------- */
-  .month .mhead{
-    display:grid;grid-template-columns:64px 1fr;gap:12px;
-    font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft);
-    padding:0 6px 8px;border-bottom:1px solid var(--line);
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .mtop{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 4px}
+  .mtop .lab{font-size:.56rem}
+  .mhead{
+    display:grid;grid-template-columns:56px 1fr;gap:10px;
+    font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);
+    padding:0 12px 6px;border-bottom:1px solid var(--line);
   }
   .mrow{
-    display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;
+    display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;
     width:100%;background:none;border:0;border-bottom:1px solid var(--line);
-    padding:9px 6px;text-align:left;font:inherit;color:inherit;cursor:pointer;
+    padding:9px 8px;text-align:left;font:inherit;color:inherit;cursor:pointer;
   }
   .mrow:last-child{border-bottom:0}
   .mrow:hover{background:var(--teal-soft)}
   .mrow.sel{background:var(--teal-soft)}
-  .mday{text-align:center;line-height:1.15}
-  .mday .dow{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-soft)}
+  .mday{text-align:center;line-height:1.12}
+  .mday .dow{display:block;font-size:.58rem;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
   .mday .dnum{display:inline-block;min-width:30px;padding:1px 0;border-radius:8px;font-family:var(--serif);font-size:1.08rem}
   .mrow.today .dnum{background:var(--teal);color:#fff}
-  .chips{display:flex;flex-wrap:wrap;gap:5px 14px}
-  .chip{display:inline-flex;align-items:baseline;gap:5px;font-family:var(--mono);font-size:.78rem}
-  .chip .t{color:var(--ink-soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:5px 13px}
+  .chip{display:inline-flex;align-items:baseline;gap:5px;font-family:var(--mono);font-size:.76rem}
+  .chip .t{color:var(--soft)}
+  .chip .t::after{content:"·";margin-left:4px;opacity:.55}
   .chip .h{font-weight:600}
   .chip.pm .h{color:var(--teal)}
   .chip.bm .h{color:var(--amber)}
-  .legend{display:flex;gap:18px;margin-top:12px;font-size:.72rem;color:var(--ink-soft)}
+  .legend{display:flex;gap:16px;margin:10px 2px 0;font-size:.68rem;color:var(--soft)}
   .legend span{display:inline-flex;align-items:center;gap:6px}
-  .legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
   .legend .pm i{background:var(--teal)}
   .legend .bm i{background:var(--amber)}
+  .msrc{font-size:.66rem;color:var(--soft);line-height:1.5;margin:12px 2px 8px}
+  .msrc a{color:var(--teal);text-decoration:none}
 
-  /* ---------- footer ---------- */
-  footer{margin:30px auto 54px;color:var(--ink-soft);font-size:.78rem}
-  footer p{margin:5px 0}
-  footer a{color:var(--teal);text-decoration:none}
-  footer a:hover{text-decoration:underline}
-
-  .notice{
-    margin:0 0 16px;padding:12px 16px;border-radius:12px;
-    background:var(--amber-soft);color:var(--ink);font-size:.84rem;
+  /* ---------- bottom nav ---------- */
+  .bnav{
+    position:sticky;bottom:0;z-index:5;
+    flex:none;display:flex;align-items:center;gap:6px;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);background:var(--paper);
   }
+  .bnav .nb{
+    width:36px;height:36px;flex:none;border-radius:50%;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+    font-size:1.1rem;line-height:0;cursor:pointer;
+  }
+  .bnav .nb:disabled{opacity:.3;cursor:default}
+  .bnav .lbl{
+    flex:1;min-width:0;border:0;background:none;padding:6px 2px;
+    font-family:var(--mono);font-size:.72rem;color:var(--ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;
+  }
+  .bnav .chip{
+    flex:none;border:1px solid var(--line);background:none;border-radius:999px;
+    padding:7px 10px;font:inherit;font-size:.6rem;font-weight:600;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--teal);cursor:pointer;
+  }
+  .bnav .chip[hidden]{display:none}
 
-  @media (max-width:700px){
-    .wrap{width:calc(100% - 28px)}
-    .site-head{padding:24px 0 50px}
-    .site-head .wrap{flex-direction:column;align-items:flex-start;gap:12px}
-    .head-right{width:100%;justify-content:space-between;align-items:center}
-    .station{text-align:left}
-    .now-card{grid-template-columns:1fr;gap:16px;padding:22px}
-    .next{border-left:0;border-top:1px solid var(--hero-line);padding-left:0;padding-top:16px;min-height:0}
-    .tabs{margin:22px 0 14px}
-    .tab{padding:10px 18px}
-    .daybar{flex-wrap:wrap;gap:10px}
-    .bar-top{flex:1 1 auto;min-width:0}
-    .bar-top h2{font-size:1.05rem}
-    .todaybtn{order:2;margin-left:auto}
-    .bar-ctl{order:3;flex:1 0 100%;width:100%}
-    .navbtn{width:44px;height:44px}
-    .datepick{flex:1;min-width:0;font-size:16px;padding:10px}
-    .todaybtn{padding:11px 16px}
-    .card{padding:14px}
-    .mhead,.mrow{grid-template-columns:56px 1fr;gap:10px}
-    .chip{font-size:.72rem}
-    .chips{gap:4px 10px}
-    .events th,.events td{padding-left:6px;padding-right:6px}
+  .notice{margin:10px 12px 0;padding:10px 12px;border-radius:10px;background:var(--amber-soft);color:var(--ink);font-size:.78rem}
+
+  .printonly{display:none}
+
+  @media (max-width:360px){
+    .hero{padding:10px 12px 9px}
+    .hero .lb,.hero .vb,.hero .sb{padding-left:12px}
+    .big{font-size:2.55rem}
+    .nval{font-size:.98rem}
+    .big small{font-size:.32em}
+    .events td{padding:7px 12px;font-size:.86rem}
+    .events th{padding:4px 12px 6px}
+    .tabua-top{padding:6px 12px 0}
   }
   @media print{
-    body{background:#fff}
-    .site-head{background:#fff;color:#000;padding:0 0 12px;border-bottom:0}
-    .site-head .wrap{display:block}
-    .place,.station,.station b{color:#333 !important}
-    .station{text-align:left}
-    .mark .m-ring{stroke:#999}
-    .hint,.stats,.legend{color:#444}
-    .waves,.tabs,.ghost,.todaybtn,.now-card,.themebtn,.bar-ctl{display:none !important}
-    .bar-top h2{font-size:1.35rem;margin-bottom:8px}
-    .card{border:0;box-shadow:none;padding:0;margin:0}
-    .mrow{break-inside:avoid}
-    .mrow.sel,.mrow.today{background:none !important}
-    .mrow.today .dnum{background:none !important;color:inherit !important}
+    html,body{background:#fff;max-width:none;min-height:0}
+    .site-head,.bnav,.hero,.chartbox,.tabua-top,.notice,.mtop,.themebtn{display:none !important}
+    .printonly{display:block}
+    #printTitle,#printMonthTitle{font-family:var(--serif);font-size:1.3rem;margin:0 0 8px}
+    #printSrc{font-size:.7rem;color:#444;margin-top:10px;line-height:1.5}
+    .tabua{background:#fff;border-top:0}
+    .events th,.events td{padding:4px 6px;border-color:#ccc}
+    .events tr.is-next td{background:none !important;box-shadow:none !important}
+    .mcard{border:0}
+    .mhead{display:none}
+    .mrow{break-inside:avoid;background:none !important}
   }
 </style>
 <script>
@@ -323,109 +270,59 @@
 <body>
 
 <header class="site-head">
-  <div class="wrap">
-    <div class="brand">
-      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true">
-        <circle class="m-ring" cx="22" cy="22" r="21" fill="none"/>
-        <path class="m-wave" d="M8 25c3.6 0 3.6-3.6 7.2-3.6s3.6 3.6 7.2 3.6 3.6-3.6 7.2-3.6 3.6 3.6 7.2 3.6" fill="none" stroke-width="2" stroke-linecap="round"/>
-        <path class="m-wave2" d="M8 31c3.6 0 3.6-3.6 7.2-3.6s3.6 3.6 7.2 3.6 3.6-3.6 7.2-3.6 3.6 3.6 7.2 3.6" fill="none" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      <div>
-        <h1>Tábua de Maré</h1>
-        <p class="place">Paranaguá · Paraná · Brasil</p>
-      </div>
-    </div>
-    <div class="head-right">
-      <div class="station">
-        <div>Estação <b>60132</b></div>
-        <div>Porto de Paranaguá — Cais Oeste</div>
-      </div>
-      <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Mudar para tema escuro" title="Tema escuro">
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2"/>
-          <path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>
-        </svg>
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
-        </svg>
-      </button>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="m-ring" cx="22" cy="22" r="21" fill="none"/>
+      <path class="m-wave" d="M8 25c3.6 0 3.6-3.6 7.2-3.6s3.6 3.6 7.2 3.6 3.6-3.6 7.2-3.6 3.6 3.6 7.2 3.6" fill="none" stroke-width="2" stroke-linecap="round"/>
+      <path class="m-wave2" d="M8 31c3.6 0 3.6-3.6 7.2-3.6s3.6 3.6 7.2 3.6 3.6-3.6 7.2-3.6 3.6 3.6 7.2 3.6" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>Tábua de Maré</h1>
+      <p class="place">Paranaguá · PR · estação 60132</p>
     </div>
   </div>
-  <svg class="waves" viewBox="0 0 900 160" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 96 C 120 60, 220 132, 340 104 S 580 56, 700 92 S 860 120, 900 96 L900 160 L0 160 Z"/>
-    <path d="M0 118 C 150 88, 260 148, 400 122 S 640 84, 780 116 S 880 134, 900 122 L900 160 L0 160 Z"/>
-  </svg>
+  <button class="themebtn" id="themeBtn" type="button" aria-pressed="false" aria-label="Mudar para tema escuro" title="Tema escuro">
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2"/>
+      <path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>
+    </svg>
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+    </svg>
+  </button>
 </header>
 
-<main class="wrap">
-
-  <section class="now-card" aria-label="Maré agora">
-    <div>
-      <p class="eyebrow">Agora · altura do mar</p>
-      <div class="now-height"><span id="nowHeight">—</span><span class="unit">m</span></div>
-      <p class="trend flat" id="nowTrend">—</p>
-      <p class="now-date" id="nowDate">—</p>
-    </div>
-    <div class="next">
-      <p class="eyebrow">Próximo evento</p>
-      <p class="next-type" id="nextType">—</p>
-      <p class="next-time"><span id="nextTime">—</span><span class="next-height" id="nextHeight"></span></p>
-      <p class="countdown" id="nextCount"></p>
-    </div>
-  </section>
-
+<main>
   <div id="notice" class="notice" hidden></div>
 
-  <nav class="tabs" role="tablist" aria-label="Visão">
-    <button class="tab" role="tab" id="tabDay" data-tab="day" aria-selected="true" aria-controls="dayView">Dia</button>
-    <button class="tab" role="tab" id="tabMonth" data-tab="month" aria-selected="false" aria-controls="monthView">Mês</button>
-  </nav>
+  <section id="dayView">
+    <h2 id="printTitle" class="printonly">—</h2>
 
-  <section id="dayView" class="view" role="tabpanel" aria-labelledby="tabDay">
-    <div class="daybar">
-      <div class="bar-top"><h2 id="dayTitle">—</h2></div>
-      <div class="bar-ctl">
-        <button class="navbtn" id="prevDay" aria-label="Dia anterior">‹</button>
-        <input class="datepick" type="date" id="datePick" aria-label="Escolher data">
-        <button class="navbtn" id="nextDay" aria-label="Dia seguinte">›</button>
-      </div>
-      <button class="todaybtn" id="todayBtn">Hoje</button>
-    </div>
+    <section class="hero" aria-label="Maré agora">
+      <div class="lab la" id="heroLabA">Agora</div>
+      <div class="lab lb" id="heroLabB">Próxima</div>
+      <div class="big va"><span id="nowHeight">—</span><small>m</small></div>
+      <div class="nval vb"><span class="nt" id="nextType">—</span> <span id="nextTime">—</span></div>
+      <div class="sub sa" id="subA"></div>
+      <div class="sub sb" id="nextSub"></div>
+    </section>
 
-    <div class="card">
-      <div class="card-head">
-        <h3>Curva do dia</h3>
-        <span class="hint">metros · hora local (BRT)</span>
-      </div>
-      <div id="chart"></div>
-      <div class="stats" id="stats"></div>
-    </div>
+    <div class="chartbox" id="chartBox"><div id="chart" role="img" aria-label="Curva da maré do dia"></div></div>
 
-    <div class="card">
-      <div class="card-head">
-        <h3>Preamares e baixamares</h3>
-        <button class="ghost" id="csvBtn">Baixar CSV</button>
-      </div>
-      <table class="events" id="eventTable">
-        <thead>
-          <tr><th>Evento</th><th>Hora</th><th style="text-align:right">Altura</th></tr>
-        </thead>
+    <div class="tabua">
+      <div class="tabua-top"><span class="lab">Eventos do dia</span><button class="mini" id="csvBtn">CSV</button></div>
+      <table class="events">
+        <thead><tr><th>Evento</th><th>Hora</th><th class="hh">Altura</th></tr></thead>
         <tbody id="eventBody"></tbody>
       </table>
     </div>
+    <p class="printonly" id="printSrc">Fonte: CHM/DHN — estação 60132 (Porto de Paranaguá, Cais Oeste). Horários BRT (UTC−3). Não substitui a tábua oficial para navegação.</p>
   </section>
 
-  <section id="monthView" class="view" role="tabpanel" aria-labelledby="tabMonth" hidden>
-    <div class="daybar">
-      <div class="bar-top"><h2 id="monthLabel">—</h2></div>
-      <div class="bar-ctl">
-        <button class="navbtn" id="prevMonth" aria-label="Mês anterior">‹</button>
-        <button class="navbtn" id="nextMonth" aria-label="Mês seguinte">›</button>
-        <button class="ghost" id="csvMonthBtn">CSV</button>
-      </div>
-    </div>
-
-    <div class="card month">
+  <section id="monthView" hidden>
+    <h2 id="printMonthTitle" class="printonly">—</h2>
+    <div class="mcard">
+      <div class="mtop"><span class="lab">Tábua do mês</span><button class="mini" id="csvMonthBtn">CSV</button></div>
       <div class="mhead"><span>Dia</span><span>Marés do dia</span></div>
       <div id="monthRows"></div>
     </div>
@@ -433,16 +330,17 @@
       <span class="pm"><i></i>preamar</span>
       <span class="bm"><i></i>baixamar</span>
     </div>
+    <p class="msrc"><strong>Fonte:</strong> Centro de Hidrografia da Marinha (CHM/DHN) — Tábua de Marés 2026–2027, estação 60132 (Porto de Paranaguá — Cais Oeste). Horários em BRT (UTC−3), referidos ao zero da tábua; nível médio 0,986 m. Micro-extremos &lt; 5 cm suprimidos. Página offline — não substitui a tábua oficial para navegação. <a href="https://www.marinha.mil.br/chm/tabuas-de-mare" rel="noopener">marinha.mil.br/chm</a></p>
   </section>
-
 </main>
 
-<footer class="wrap">
-  <p><strong>Fonte:</strong> Centro de Hidrografia da Marinha (CHM/DHN) — Tábua de Marés 2026–2027, estação 60132 (Porto de Paranaguá — Cais Oeste). <a href="https://www.marinha.mil.br/chm/tabuas-de-mare" rel="noopener">marinha.mil.br/chm</a></p>
-  <p>Horários em hora local de Brasília (BRT, UTC−3), referidos ao zero da tábua. Nível médio da estação: 0,986 m. Micro-extremos inferiores a 5 cm foram suprimidos da lista.</p>
-  <p>Página estática, funciona offline — não substitui a tábua oficial para navegação.</p>
-  <p>Dados embutidos em <span id="built">—</span>.</p>
-</footer>
+<nav class="bnav" aria-label="Navegação">
+  <button class="nb" id="navPrev" aria-label="Anterior">‹</button>
+  <button class="lbl" id="navLabel" title="Mudar entre dia e mês">—</button>
+  <button class="nb" id="navNext" aria-label="Seguinte">›</button>
+  <button class="chip" id="navToday">Hoje</button>
+  <button class="chip" id="navMode">Mês</button>
+</nav>
 
 <script>
 (function(){
@@ -479,8 +377,8 @@
     }
   })();
 
-  // ---- time helpers (wall-clock minutes, BRT = UTC-3) --------------------
-  const BASE = Date.UTC(2026, 11, 1, 0, 0, 0); // 2026-12-01 00:00 BRT
+  // ---- time helpers (wall clock, BRT = UTC-3) ----------------------------
+  const BASE = Date.UTC(2026, 11, 1, 0, 0, 0);
   const MIN = 60000, DAY = 86400000, THREE_H = 3 * 3600000;
   const ms = (min) => BASE + min * MIN;
   const keyOf = (min) => {
@@ -502,7 +400,12 @@
     const [y, m, d] = k.split("-").map(Number);
     return DOW[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] + ", " + d + " de " + MONTHS[m - 1] + " de " + y;
   };
+  const shortDate = (k) => {
+    const [y, m, d] = k.split("-").map(Number);
+    return DOW_SHORT[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] + ", " + d + " " + MONTHS_SHORT[m - 1];
+  };
   const monthKey = (k) => k.slice(0, 7);
+  const clampKey = (k) => (k < FIRST ? FIRST : k > LAST ? LAST : k);
 
   function heightAt(min) {
     if (min <= S[0][0]) return S[0][1] / 100;
@@ -517,22 +420,14 @@
     return (h0 + (h1 - h0) * (min - t0) / (t1 - t0)) / 100;
   }
 
-  // ---- chart -------------------------------------------------------------
+  // ---- chart --------------------------------------------------------------
   const YMIN = -0.6, YMAX = 2.4;
-  function chartGeom() {
-    const el = $("chart");
-    const w = Math.max(260, Math.round((el && el.clientWidth) || 720));
-    const mobile = w < 560;
-    const H = mobile ? Math.min(300, Math.max(215, Math.round(w * 0.72))) : 340;
-    const L = mobile ? 34 : 48, R = mobile ? 12 : 16, T = mobile ? 14 : 18, B = mobile ? 26 : 30;
-    return { W: w, H: H, L: L, R: R, T: T, B: B, fs: mobile ? 11 : 11.5, ticks: mobile ? [0, 1, 2] : [-0.5, 0, 0.5, 1, 1.5, 2] };
-  }
   let geom = null;
 
-  function chartSVG(key) {
-    const G = chartGeom();
-    const X = (m) => G.L + (m / 1440) * (G.W - G.L - G.R);
-    const Y = (h) => G.T + (YMAX - h) / (YMAX - YMIN) * (G.H - G.T - G.B);
+  function chartSVG(key, w, h) {
+    const L = 30, R = 12, T = 24, B = 22;
+    const X = (m) => L + (m / 1440) * (w - L - R);
+    const Y = (v) => T + (YMAX - v) / (YMAX - YMIN) * (h - T - B);
     const startMin = (keyToMs(key) - BASE) / MIN;
 
     const pts = [];
@@ -540,24 +435,51 @@
     const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
     const area = line + " L" + X(1440).toFixed(1) + "," + Y(YMIN).toFixed(1) + " L" + X(0).toFixed(1) + "," + Y(YMIN).toFixed(1) + " Z";
 
+    const ticks = h > 320 ? [-0.5, 0, 0.5, 1, 1.5, 2] : [0, 1, 2];
     let grid = "";
-    G.ticks.forEach((v) => {
+    ticks.forEach((v) => {
       const y = Y(v);
-      grid += '<line x1="' + G.L + '" y1="' + y.toFixed(1) + '" x2="' + (G.W - G.R) + '" y2="' + y.toFixed(1) + '"' + (v === 0 ? ' class="zero"' : "") + "/>";
-      grid += '<text x="' + (G.L - 7) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="' + G.fs + '">' + fmt(v) + "</text>";
+      grid += '<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + (w - R) + '" y2="' + y.toFixed(1) + '"' + (v === 0 ? ' class="zero"' : "") + "/>";
+      grid += '<text x="' + (L - 6) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.4">' + fmt(v) + "</text>";
     });
-    for (let h = 0; h <= 24; h += 6) {
-      const x = X(h * 60);
-      const anchor = h === 0 ? "start" : (h === 24 ? "end" : "middle");
-      const tx = h === 0 ? x - 3 : (h === 24 ? x + 3 : x);
-      grid += '<line class="vline" x1="' + x.toFixed(1) + '" y1="' + G.T + '" x2="' + x.toFixed(1) + '" y2="' + (G.H - G.B) + '"/>';
-      grid += '<text x="' + tx.toFixed(1) + '" y="' + (G.H - 7) + '" text-anchor="' + anchor + '" font-size="' + G.fs + '">' + h + "h</text>";
+    for (let hh = 0; hh <= 24; hh += 6) {
+      const x = X(hh * 60);
+      const anchor = hh === 0 ? "start" : (hh === 24 ? "end" : "middle");
+      const tx = hh === 0 ? x - 2 : (hh === 24 ? x + 2 : x);
+      grid += '<line class="vline" x1="' + x.toFixed(1) + '" y1="' + T + '" x2="' + x.toFixed(1) + '" y2="' + (h - B) + '"/>';
+      grid += '<text x="' + tx.toFixed(1) + '" y="' + (h - 6) + '" text-anchor="' + anchor + '" font-size="9.4">' + hh + "h</text>";
     }
 
-    const dots = E.filter((e) => keyOf(e.min) === key).map((e) => {
+    const evs = E.filter((e) => keyOf(e.min) === key);
+    const dots = evs.map((e) => {
       const x = X(e.min - startMin), y = Y(e.cm / 100);
-      const label = (e.type === "P" ? "Preamar" : "Baixamar") + " " + hhmm(e.min) + " · " + fmt(e.cm / 100) + " m";
-      return '<circle class="ev-dot ' + (e.type === "P" ? "pm" : "bm") + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5"><title>' + label + "</title></circle>";
+      return '<circle class="dot ' + (e.type === "P" ? "pm" : "bm") + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4"><title>' +
+        (e.type === "P" ? "Preamar" : "Baixamar") + " " + hhmm(e.min) + " · " + fmt(e.cm / 100) + " m</title></circle>";
+    }).join("");
+
+    // time labels at every event, collision-aware, readable size
+    const boxes = [];
+    const labels = evs.map((e) => {
+      const x = X(e.min - startMin), y = Y(e.cm / 100);
+      const up = e.type === "P";
+      // keep the label out of the y-axis gutter / right edge
+      let anchor = "middle", lx = x, half = 21;
+      if (x - half < L + 4) { anchor = "start"; lx = x + 7; }
+      else if (x + half > w - R - 4) { anchor = "end"; lx = x - 7; }
+      const bx1 = anchor === "start" ? lx : anchor === "end" ? lx - 2 * half : lx - half;
+      const bx2 = anchor === "start" ? lx + 2 * half : anchor === "end" ? lx : lx + half;
+      const cands = anchor === "middle"
+        ? (up ? [y - 13, y - 28, y - 43] : [y + 18, y + 33, y + 48])
+        : (up ? [y - 6, y - 20, y - 34] : [y + 14, y + 28, y + 42]);
+      let ty = cands[0];
+      for (const cy of cands) {
+        const b = { x1: bx1, x2: bx2, y1: cy - 9, y2: cy + 5 };
+        if (b.y1 < T + 1 || b.y2 > h - B - 1) continue;
+        const hit = boxes.some(q => !(b.x2 < q.x1 || b.x1 > q.x2 || b.y2 < q.y1 || b.y1 > q.y2));
+        if (!hit) { ty = cy; break; }
+      }
+      boxes.push({ x1: bx1, x2: bx2, y1: ty - 9, y2: ty + 5 });
+      return '<text class="lbl ' + (up ? "pm" : "bm") + '" x="' + lx.toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="' + anchor + '">' + hhmm(e.min) + "</text>";
     }).join("");
 
     const nowT = nowWall();
@@ -565,33 +487,40 @@
     if (nowT >= ms(startMin) && nowT < ms(startMin + 1440)) {
       const m = (nowT - BASE) / MIN - startMin;
       const x = X(m), y = Y(heightAt(startMin + m));
-      nowMark = '<g id="nowMark"><line class="nowline" x1="' + x.toFixed(1) + '" y1="' + G.T + '" x2="' + x.toFixed(1) + '" y2="' + (G.H - G.B) + '"/>' +
-                '<circle class="nowdot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4"/></g>';
+      nowMark = '<g id="nowMark"><line class="nowline" x1="' + x.toFixed(1) + '" y1="' + T + '" x2="' + x.toFixed(1) + '" y2="' + (h - B) + '"/>' +
+                '<circle class="nowdot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.6"/></g>';
     }
 
-    geom = { G: G, startMin: startMin };
+    geom = { startMin: startMin, L: L, R: R, T: T, B: B, w: w, h: h };
 
-    return '<svg viewBox="0 0 ' + G.W + " " + G.H + '" role="img" aria-label="Curva da maré em ' + longDate(key) + '">' +
+    return '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Curva da maré em ' + longDate(key) + '">' +
       '<defs><linearGradient id="tideGrad" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="currentColor" stop-opacity=".22"/>' +
+      '<stop offset="0" stop-color="currentColor" stop-opacity=".20"/>' +
       '<stop offset="1" stop-color="currentColor" stop-opacity="0"/>' +
       "</linearGradient></defs>" +
       '<g class="grid">' + grid + "</g>" +
-      '<path class="area" d="' + area + '"/>' +
-      '<path class="line" d="' + line + '"/>' +
-      '<g class="events">' + dots + "</g>" + nowMark +
+      '<path class="area" d="' + area + '"/><path class="line" d="' + line + '"/>' + dots + labels + nowMark +
       "</svg>";
+  }
+
+  function renderChart() {
+    if (state.view !== "day") return;
+    const box = $("chartBox");
+    if (!box) return;
+    const w = Math.round(box.clientWidth), h = Math.round(box.clientHeight);
+    if (w < 120 || h < 90) return;
+    $("chart").innerHTML = chartSVG(state.key, w, h);
   }
 
   function positionNowMarker() {
     const g = $("nowMark");
     if (!g || !geom) return;
-    const G = geom.G;
-    const X = (m) => G.L + (m / 1440) * (G.W - G.L - G.R);
-    const Y = (h) => G.T + (YMAX - h) / (YMAX - YMIN) * (G.H - G.T - G.B);
-    const m = (nowWall() - BASE) / MIN - geom.startMin;
+    const { startMin, L, R, T, B, w, h } = geom;
+    const X = (m) => L + (m / 1440) * (w - L - R);
+    const Y = (v) => T + (YMAX - v) / (YMAX - YMIN) * (h - T - B);
+    const m = (nowWall() - BASE) / MIN - startMin;
     if (m < 0 || m > 1440) { g.remove(); return; }
-    const x = X(m), y = Y(heightAt(geom.startMin + m));
+    const x = X(m), y = Y(heightAt(startMin + m));
     g.querySelector("line").setAttribute("x1", x.toFixed(1));
     g.querySelector("line").setAttribute("x2", x.toFixed(1));
     const c = g.querySelector("circle");
@@ -599,68 +528,45 @@
     c.setAttribute("cy", y.toFixed(1));
   }
 
-  // ---- state -------------------------------------------------------------
-  const state = { key: null, month: null, tab: "day" };
-  const datePick = $("datePick"), dayTitle = $("dayTitle"), chart = $("chart"),
-        statsEl = $("stats"), eventBody = $("eventBody"), monthRowsEl = $("monthRows"),
-        monthLabel = $("monthLabel"), prevMonth = $("prevMonth"), nextMonth = $("nextMonth"),
-        prevDay = $("prevDay"), nextDay = $("nextDay"), todayBtn = $("todayBtn"),
-        notice = $("notice");
+  // ---- state --------------------------------------------------------------
+  const state = { key: null, month: null, view: "day" };
+  const dayView = $("dayView"), monthView = $("monthView"), eventBody = $("eventBody"),
+        monthRowsEl = $("monthRows"), navLabel = $("navLabel"), navPrev = $("navPrev"),
+        navNext = $("navNext"), navToday = $("navToday"), navMode = $("navMode"),
+        notice = $("notice"), printTitle = $("printTitle"), printMonthTitle = $("printMonthTitle");
+
+  const MIN_MONTH = { y: 2026, m: 12 }, MAX_MONTH = { y: 2027, m: 12 };
 
   function dayEvents(key) { return E.filter((e) => keyOf(e.min) === key); }
 
   function renderDay(key) {
     state.key = key;
-    datePick.value = key;
-    dayTitle.textContent = window.innerWidth < 700
-      ? (Number(key.slice(8, 10)) + " " + MONTHS_SHORT[Number(key.slice(5, 7)) - 1] + " " + key.slice(0, 4))
-      : longDate(key);
-    todayBtn.disabled = (key === todayKey());
-    chart.innerHTML = chartSVG(key);
-
     const evs = dayEvents(key);
-    const hs = evs.map((e) => e.cm / 100);
-    statsEl.innerHTML = hs.length
-      ? "<span>Amplitude <b>" + fmt(Math.max(...hs) - Math.min(...hs)) + " m</b></span>" +
-        "<span>Máxima <b>" + fmt(Math.max(...hs)) + " m</b></span>" +
-        "<span>Mínima <b>" + fmt(Math.min(...hs)) + " m</b></span>"
-      : "";
-
+    document.querySelector(".tabua").classList.toggle("dense", evs.length >= 7);
     const nowT = nowWall();
-    const nextEv = evs.find((e) => ms(e.min) > nowT);
+    const next = evs.find((e) => ms(e.min) > nowT);
+
     eventBody.innerHTML = evs.length
       ? evs.map((e) => {
-          const isNext = nextEv && e.min === nextEv.min;
+          const isNext = state.key === todayKey() && next && e.min === next.min;
           return '<tr class="' + (e.type === "P" ? "pm" : "bm") + (isNext ? " is-next" : "") + '">' +
             '<td><span class="name"><span class="pill">' + (e.type === "P" ? "▲" : "▼") + "</span>" +
             (e.type === "P" ? "Preamar" : "Baixamar") + "</span></td>" +
             '<td class="time">' + hhmm(e.min) + "</td>" +
             '<td class="height">' + fmt(e.cm / 100) + " m</td></tr>";
         }).join("")
-      : '<tr><td colspan="3" style="color:var(--ink-soft)">Sem eventos nesta data.</td></tr>';
+      : '<tr><td colspan="3" style="color:var(--soft)">Sem eventos nesta data.</td></tr>';
 
+    printTitle.textContent = longDate(key);
+    renderHero();
+    requestAnimationFrame(renderChart);
+    updateNav();
     updateNotice();
   }
 
-  function updateNotice() {
-    const now = nowWall();
-    if (now < keyToMs(FIRST)) {
-      notice.hidden = false;
-      notice.textContent = "Esta tábua começa em 01/12/2026. Escolha uma data a partir daí.";
-    } else if (now >= LAST_MS + DAY) {
-      notice.hidden = false;
-      notice.textContent = "A tábua embutida termina em 31/12/2027 — as previsões ao vivo não estão disponíveis para hoje.";
-    } else {
-      notice.hidden = true;
-    }
-  }
-
-  // ---- month -------------------------------------------------------------
   function renderMonth(y, m) {
     state.month = { y: y, m: m };
-    monthLabel.textContent = MONTHS[m - 1] + " de " + y;
-    prevMonth.disabled = (y === 2026 && m === 12);
-    nextMonth.disabled = (y === 2027 && m === 12);
+    printMonthTitle.textContent = MONTHS[m - 1] + " de " + y;
     const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
     let html = "";
     for (let d = 1; d <= days; d++) {
@@ -679,50 +585,154 @@
     monthRowsEl.innerHTML = html;
   }
 
-  // ---- live panel --------------------------------------------------------
-  function renderNow() {
-    const now = nowWall();
-    const inRange = now >= keyToMs(FIRST) && now < LAST_MS + DAY;
-    const d = new Date(now);
-    $("nowDate").textContent = inRange
-      ? DOW[d.getUTCDay()] + ", " + d.getUTCDate() + " de " + MONTHS[d.getUTCMonth()] + " · " + pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + " BRT"
-      : "fora do período desta tábua";
+  // ---- hero: live for today, max/min for other days ----------------------
+  function renderHero() {
+    const isToday = state.key === todayKey();
+    $("heroLabA").textContent = isToday ? "Agora" : "Máxima";
+    $("heroLabB").textContent = isToday ? "Próxima" : "Mínima";
+    if (isToday) { renderLive(); return; }
 
-    if (!inRange) {
+    const evs = dayEvents(state.key);
+    if (!evs.length) {
       $("nowHeight").textContent = "—";
-      $("nowTrend").textContent = "sem dado ao vivo";
-      $("nowTrend").className = "trend flat";
-      $("nextType").textContent = "—";
+      $("subA").textContent = "sem eventos";
+      $("nextType").textContent = "";
       $("nextTime").textContent = "—";
-      $("nextHeight").textContent = "";
-      $("nextCount").textContent = "Dados de " + FIRST + " a " + LAST;
+      $("nextSub").textContent = "";
       return;
     }
+    const mx = Math.max(...evs.map(e => e.cm));
+    const mn = Math.min(...evs.map(e => e.cm));
+    const mxEv = evs.find(e => e.cm === mx);
+    const mnEv = evs.find(e => e.cm === mn);
+    $("nowHeight").textContent = fmt(mx / 100);
+    $("subA").innerHTML = '<span class="tm">preamar às ' + hhmm(mxEv.min) + "</span>";
+    $("nextType").textContent = "";
+    $("nextTime").textContent = fmt(mn / 100) + " m";
+    $("nextSub").textContent = (mnEv.type === "P" ? "preamar " : "baixamar ") + hhmm(mnEv.min);
+  }
 
+  function renderLive() {
+    const now = nowWall();
+    const inRange = now >= keyToMs(FIRST) && now < LAST_MS + DAY;
+    if (!inRange) {
+      $("nowHeight").textContent = "—";
+      $("subA").textContent = "fora do período";
+      $("nextType").textContent = "";
+      $("nextTime").textContent = "—";
+      $("nextSub").textContent = "";
+      return;
+    }
+    const d = new Date(now);
     const nm = (now - BASE) / MIN;
     const h = heightAt(nm), hPrev = heightAt(nm - 10);
     $("nowHeight").textContent = fmt(h);
     const dh = h - hPrev;
-    const trend = $("nowTrend");
-    trend.textContent = Math.abs(dh) < 0.005 ? "maré estável" : dh > 0 ? "subindo" : "descendo";
-    trend.className = "trend " + (Math.abs(dh) < 0.005 ? "flat" : dh > 0 ? "up" : "down");
+    const txt = Math.abs(dh) < 0.005 ? "estável" : dh > 0 ? "subindo" : "descendo";
+    const cls = Math.abs(dh) < 0.005 ? "flat" : dh > 0 ? "up" : "down";
+    $("subA").innerHTML = '<span class="trend ' + cls + '">' + txt + '</span><span class="tm">· ' +
+      pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + " BRT</span>";
 
     const ev = E.find((e) => ms(e.min) > now);
     if (ev) {
       $("nextType").textContent = ev.type === "P" ? "Preamar" : "Baixamar";
       $("nextTime").textContent = hhmm(ev.min);
-      $("nextHeight").textContent = fmt(ev.cm / 100) + " m";
       const mins = Math.round((ms(ev.min) - now) / MIN);
-      $("nextCount").textContent = mins < 60 ? "em " + mins + " min" : "em " + Math.floor(mins / 60) + " h " + pad(mins % 60) + " min";
+      const cd = mins < 60 ? "em " + mins + " min" : "em " + Math.floor(mins / 60) + "h" + pad(mins % 60);
+      $("nextSub").textContent = fmt(ev.cm / 100) + " m · " + cd;
     } else {
-      $("nextType").textContent = "—";
+      $("nextType").textContent = "";
       $("nextTime").textContent = "—";
-      $("nextHeight").textContent = "";
-      $("nextCount").textContent = "fim da tábua";
+      $("nextSub").textContent = "fim da tábua";
     }
   }
 
-  // ---- theme -------------------------------------------------------------
+  // ---- nav / views --------------------------------------------------------
+  function updateNav() {
+    if (state.view === "day") {
+      navLabel.textContent = shortDate(state.key);
+      navMode.textContent = "Mês";
+      navToday.hidden = (state.key === todayKey());
+      navPrev.disabled = (state.key <= FIRST);
+      navNext.disabled = (state.key >= LAST);
+    } else {
+      navLabel.textContent = MONTHS[state.month.m - 1] + " de " + state.month.y;
+      navMode.textContent = "Dia";
+      const tk = new Date(nowWall());
+      navToday.hidden = (tk.getUTCFullYear() === state.month.y && tk.getUTCMonth() + 1 === state.month.m);
+      navPrev.disabled = (state.month.y === MIN_MONTH.y && state.month.m === MIN_MONTH.m);
+      navNext.disabled = (state.month.y === MAX_MONTH.y && state.month.m === MAX_MONTH.m);
+    }
+    navLabel.title = state.view === "day" ? "Ver o mês" : "Ver o dia";
+  }
+
+  function showDay(key) {
+    key = clampKey(key);
+    state.view = "day";
+    dayView.hidden = false;
+    monthView.hidden = true;
+    renderDay(key);
+    writeHash();
+  }
+
+  function showMonth(y, m) {
+    state.view = "month";
+    dayView.hidden = true;
+    monthView.hidden = false;
+    renderMonth(y, m);
+    updateNav();
+    writeHash();
+    monthView.scrollTop = 0;
+  }
+
+  function toggleView() {
+    if (state.view === "day") {
+      const [y, m] = monthKey(state.key).split("-").map(Number);
+      showMonth(y, m);
+    } else {
+      showDay(state.key);
+    }
+  }
+
+  function writeHash() {
+    const h = state.view === "month" && state.month
+      ? "#m=" + state.month.y + "-" + pad(state.month.m)
+      : "#d=" + state.key;
+    history.replaceState(null, "", h);
+  }
+
+  function readHash() {
+    const m = location.hash.match(/^#([dm])=(\d{4}-\d{2}(?:-\d{2})?)$/);
+    if (!m) return false;
+    if (m[1] === "d") {
+      const key = clampKey(m[2]);
+      state.key = key;
+      showDay(key);
+      return true;
+    }
+    const [y, mo] = m[2].split("-").map(Number);
+    const ok = (y > MIN_MONTH.y || (y === MIN_MONTH.y && mo >= MIN_MONTH.m)) &&
+               (y < MAX_MONTH.y || (y === MAX_MONTH.y && mo <= MAX_MONTH.m));
+    if (!ok) return false;
+    state.key = clampKey(y + "-" + pad(mo) + "-01");
+    showMonth(y, mo);
+    return true;
+  }
+
+  function updateNotice() {
+    const now = nowWall();
+    if (now < keyToMs(FIRST)) {
+      notice.hidden = false;
+      notice.textContent = "Esta tábua começa em 01/12/2026.";
+    } else if (now >= LAST_MS + DAY) {
+      notice.hidden = false;
+      notice.textContent = "A tábua termina em 31/12/2027 — sem dados ao vivo para hoje.";
+    } else {
+      notice.hidden = true;
+    }
+  }
+
+  // ---- theme --------------------------------------------------------------
   const root = document.documentElement;
   const themeBtn = $("themeBtn");
   const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -740,56 +750,7 @@
   setTheme(currentTheme(), false);
   themeBtn.addEventListener("click", () => setTheme(currentTheme() === "dark" ? "light" : "dark", true));
 
-  // ---- tabs, navigation, hash -------------------------------------------
-  const tabs = Array.from(document.querySelectorAll(".tab"));
-
-  function setTab(t) {
-    state.tab = t;
-    $("dayView").hidden = t !== "day";
-    $("monthView").hidden = t !== "month";
-    tabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
-    if (t === "month") {
-      if (!state.month || monthKey(state.key) !== state.month.y + "-" + pad(state.month.m)) {
-        const [y, m] = monthKey(state.key).split("-").map(Number);
-        renderMonth(y, m);
-      }
-    }
-    writeHash();
-    if (t === "day") requestAnimationFrame(() => { if (state.tab === "day") renderDay(state.key); });
-  }
-
-  function openDay(key) {
-    if (key < FIRST) key = FIRST;
-    if (key > LAST) key = LAST;
-    state.key = key;
-    setTab("day");
-  }
-
-  function writeHash() {
-    const h = state.tab === "month" && state.month
-      ? "#m=" + state.month.y + "-" + pad(state.month.m)
-      : "#d=" + state.key;
-    history.replaceState(null, "", h);
-  }
-
-  function readHash() {
-    const m = location.hash.match(/^#([dm])=(\d{4}-\d{2}(?:-\d{2})?)$/);
-    if (!m) return;
-    if (m[1] === "d") {
-      openDay(m[2]);
-    } else {
-      const [y, mo] = m[2].split("-").map(Number);
-      if ((y === 2026 && mo === 12) || y === 2027) {
-        const key = y + "-" + pad(mo) + "-01";
-        state.key = key < FIRST ? FIRST : key;
-        renderDay(state.key);
-        renderMonth(y, mo);
-        setTab("month");
-      }
-    }
-  }
-
-  // ---- CSV ---------------------------------------------------------------
+  // ---- CSV ----------------------------------------------------------------
   function csv(rows, name) {
     const text = "\ufeff" + rows.map((r) => r.join(";")).join("\r\n");
     const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
@@ -819,74 +780,62 @@
     csv(rows, "mare-paranagua-" + y + "-" + pad(m) + ".csv");
   }
 
-  // ---- wiring ------------------------------------------------------------
-  datePick.min = FIRST;
-  datePick.max = LAST;
-  $("built").textContent = DATA.built.split("-").reverse().join("/");
-
-  tabs.forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
-
-  datePick.addEventListener("change", () => { if (datePick.value) openDay(datePick.value); });
-
-  prevDay.addEventListener("click", () => {
-    const t = keyToMs(state.key) - DAY;
-    if (t >= keyToMs(FIRST)) openDay(keyOfMs(t));
+  // ---- wiring -------------------------------------------------------------
+  navPrev.addEventListener("click", () => {
+    if (state.view === "day") {
+      const t = keyToMs(state.key) - DAY;
+      if (t >= keyToMs(FIRST)) showDay(keyOfMs(t));
+    } else {
+      let m = state.month.m - 1, y = state.month.y;
+      if (m < 1) { m = 12; y--; }
+      if (y >= MIN_MONTH.y && (y > MIN_MONTH.y || m >= MIN_MONTH.m)) showMonth(y, m);
+    }
   });
-  nextDay.addEventListener("click", () => {
-    const t = keyToMs(state.key) + DAY;
-    if (t <= LAST_MS) openDay(keyOfMs(t));
+  navNext.addEventListener("click", () => {
+    if (state.view === "day") {
+      const t = keyToMs(state.key) + DAY;
+      if (t <= LAST_MS) showDay(keyOfMs(t));
+    } else {
+      let m = state.month.m + 1, y = state.month.y;
+      if (m > 12) { m = 1; y++; }
+      if (y <= MAX_MONTH.y && (y < MAX_MONTH.y || m <= MAX_MONTH.m)) showMonth(y, m);
+    }
   });
-  todayBtn.addEventListener("click", () => {
-    const k = todayKey();
-    openDay(k < FIRST ? FIRST : k > LAST ? LAST : k);
-  });
-
-  prevMonth.addEventListener("click", () => {
-    let m = state.month.m - 1, y = state.month.y;
-    if (m < 1) { m = 12; y--; }
-    renderMonth(y, m);
-    writeHash();
-  });
-  nextMonth.addEventListener("click", () => {
-    let m = state.month.m + 1, y = state.month.y;
-    if (m > 12) { m = 1; y++; }
-    renderMonth(y, m);
-    writeHash();
+  navLabel.addEventListener("click", toggleView);
+  navMode.addEventListener("click", toggleView);
+  navToday.addEventListener("click", () => {
+    const k = clampKey(todayKey());
+    state.key = k;
+    showDay(k);
   });
 
   monthRowsEl.addEventListener("click", (ev) => {
     const b = ev.target.closest(".mrow");
-    if (b) openDay(b.dataset.key);
+    if (b) showDay(b.dataset.key);
   });
 
   $("csvBtn").addEventListener("click", () => dayCSV(state.key));
   $("csvMonthBtn").addEventListener("click", () => monthCSV(state.month.y, state.month.m));
 
-  window.addEventListener("hashchange", readHash);
+  window.addEventListener("hashchange", () => { readHash(); });
 
   let resizeTimer;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (state.key) renderDay(state.key);
-      if (state.tab === "month" && state.month) renderMonth(state.month.y, state.month.m);
+      if (state.view === "day") renderChart();
     }, 150);
   });
 
-  // ---- boot --------------------------------------------------------------
-  const k = todayKey();
-  const startKey = (k < FIRST) ? FIRST : (k > LAST ? LAST : k);
-  state.key = startKey;
-  renderDay(startKey);
-  renderMonth(Number(monthKey(startKey).slice(0, 4)), Number(monthKey(startKey).slice(5, 7)));
-  renderNow();
-  if (location.hash) readHash();
-  else writeHash();
+  // ---- boot ---------------------------------------------------------------
+  const start = clampKey(todayKey());
+  state.key = start;
+  if (!readHash()) showDay(start);
 
   setInterval(() => {
-    renderNow();
-    if (state.tab === "day" && state.key === todayKey()) positionNowMarker();
-    if (state.tab === "month") {
+    renderHero();
+    if (state.view === "day" && state.key === todayKey()) positionNowMarker();
+    if (state.view === "month") {
       const rows = monthRowsEl.querySelectorAll(".mrow");
       rows.forEach((r) => r.classList.toggle("today", r.dataset.key === todayKey()));
     }
