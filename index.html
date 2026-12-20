@@ -121,7 +121,7 @@
   }
   .big small{font-size:.34em;color:var(--soft);margin-left:4px;font-family:var(--sans);letter-spacing:.02em}
   .nval{font-family:var(--mono);font-size:1.12rem;font-weight:600;line-height:1.12;padding-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .nval .nt{font-family:var(--serif);font-size:.84rem;font-weight:400;color:var(--soft);margin-right:3px}
+  .nval .nt{font-family:var(--serif);font-size:.84rem;font-weight:400;color:var(--soft);margin-left:5px}
   .sub{display:flex;align-items:center;gap:6px;padding-top:5px;font-size:.68rem;color:var(--soft);white-space:nowrap;overflow:hidden}
   .sub .tm{font-family:var(--mono);font-size:.62rem}
   .trendbox{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;z-index:1;background:var(--paper);padding:3px 0}
@@ -157,8 +157,6 @@
 
   /* ---------- tábua ---------- */
   .tabua{flex:none;background:var(--card);border-top:1px solid var(--line)}
-  .tabua-top{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 0}
-  .tabua-top .lab{font-size:.55rem}
   .mini{border:0;background:none;color:var(--teal);font:inherit;font-size:.58rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 2px;cursor:pointer}
   table.events{width:100%;border-collapse:collapse}
   .events th{
@@ -230,7 +228,7 @@
   }
   .bnav .nb:disabled{opacity:.3;cursor:default}
   .bnav .lbl{
-    flex:1;min-width:0;border:0;background:none;padding:6px 2px;
+    flex:1;min-width:0;border:0;background:none;padding:6px 2px;text-align:center;
     font-family:var(--mono);font-size:.72rem;color:var(--ink);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;
   }
@@ -256,11 +254,10 @@
     .big small{font-size:.32em}
     .events td{padding:7px 12px;font-size:.86rem}
     .events th{padding:4px 12px 6px}
-    .tabua-top{padding:6px 12px 0}
   }
   @media print{
     html,body{background:#fff;max-width:none;min-height:0}
-    .site-head,.bnav,.hero,.chartbox,.tabua-top,.notice,.mtop,.themebtn{display:none !important}
+    .site-head,.bnav,.hero,.chartbox,.notice,.mtop,.themebtn{display:none !important}
     .printonly{display:block}
     #printTitle,#printMonthTitle{font-family:var(--serif);font-size:1.3rem;margin:0 0 8px}
     #printSrc{font-size:.7rem;color:#444;margin-top:10px;line-height:1.5}
@@ -311,7 +308,7 @@
       <div class="lab la" id="heroLabA">Agora</div>
       <div class="lab lb" id="heroLabB">Próxima</div>
       <div class="big va"><span id="nowHeight">—</span><small>m</small></div>
-      <div class="nval vb"><span class="nt" id="nextType">—</span> <span id="nextTime">—</span></div>
+      <div class="nval vb"><span id="nextTime">—</span> <span class="nt" id="nextType">—</span></div>
       <div class="sub sa" id="subA"></div>
       <div class="sub sb" id="nextSub"></div>
       <div class="mid">
@@ -325,7 +322,6 @@
     <div class="chartbox" id="chartBox"><div id="chart" role="img" aria-label="Curva da maré do dia"></div></div>
 
     <div class="tabua">
-      <div class="tabua-top"><span class="lab">Eventos do dia</span><button class="mini" id="csvBtn">CSV</button></div>
       <table class="events">
         <thead><tr><th>Evento</th><th>Hora</th><th class="hh">Altura</th></tr></thead>
         <tbody id="eventBody"></tbody>
@@ -351,10 +347,10 @@
 
 <nav class="bnav" aria-label="Navegação">
   <button class="nb" id="navPrev" aria-label="Anterior">‹</button>
-  <button class="lbl" id="navLabel" title="Mudar entre dia e mês">—</button>
-  <button class="nb" id="navNext" aria-label="Seguinte">›</button>
   <button class="chip" id="navToday">Hoje</button>
+  <button class="lbl" id="navLabel" title="Mudar entre dia e mês">—</button>
   <button class="chip" id="navMode">Mês</button>
+  <button class="nb" id="navNext" aria-label="Seguinte">›</button>
 </nav>
 
 <script>
@@ -662,7 +658,7 @@
       $("nextType").textContent = ev.type === "P" ? "Preamar" : "Baixamar";
       $("nextTime").textContent = fmt(ev.cm / 100) + " m";
       const mins = Math.round((ms(ev.min) - now) / MIN);
-      $("nextSub").textContent = "em " + mins + (mins === 1 ? " minuto" : " minutos") + " (" + hhmm(ev.min) + ")";
+      $("nextSub").textContent = "em " + Math.floor(mins / 60) + "h" + pad(mins % 60) + " (" + hhmm(ev.min) + ")";
     } else {
       $("nextType").textContent = "";
       $("nextTime").textContent = "—";
@@ -786,12 +782,6 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  function dayCSV(key) {
-    const rows = [["Data", "Hora", "Evento", "Altura (m)"]];
-    dayEvents(key).forEach((e) => rows.push([key, hhmm(e.min), e.type === "P" ? "Preamar" : "Baixamar", fmt(e.cm / 100)]));
-    csv(rows, "mare-paranagua-" + key + ".csv");
-  }
-
   function monthCSV(y, m) {
     const rows = [["Data", "Hora", "Evento", "Altura (m)"]];
     const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
@@ -837,7 +827,6 @@
     if (b) showDay(b.dataset.key);
   });
 
-  $("csvBtn").addEventListener("click", () => dayCSV(state.key));
   $("csvMonthBtn").addEventListener("click", () => monthCSV(state.month.y, state.month.m));
 
   window.addEventListener("hashchange", () => { readHash(); });
