@@ -4,6 +4,8 @@ A single-file, offline tide page for **Paranaguá, Paraná, Brazil** — station
 **60132 · Porto de Paranaguá — Cais Oeste**, using the official tide
 predictions published by the Brazilian Navy (DHN/CHM).
 
+Online: <https://rxon27.github.io/paranagua-tides/> (GitHub Pages, `main`).
+
 - `index.html` — the whole site: ~69 KB, no external requests, works from
   `file://`, a phone, or any static host.
 - `build.py` — regenerates `index.html` from the raw official payloads.
