@@ -4,10 +4,12 @@ A single-file, offline tide page for **Paranaguá, Paraná, Brazil** — station
 **60132 · Porto de Paranaguá — Cais Oeste**, using the official tide
 predictions published by the Brazilian Navy (DHN/CHM).
 
-- `index.html` — the whole site: ~90 KB, no external requests, works from
+- `index.html` — the whole site: ~71 KB, no external requests, works from
   `file://`, a phone, or any static host.
 - `build.py` — regenerates `index.html` from the raw official payloads.
+- `tidecode.py` — shared data prep + packed encoding (used by both builds).
 - `template.html` — page shell + JS; `build.py` injects the encoded data.
+- `mockup.html` + `build_mockup.py` — the three-layout mobile mockup (below).
 - `data/paranagua_2026.json`, `data/paranagua_2027.json` — the raw official
   station-year payloads (kept as evidence; ~800 KB each).
 
@@ -38,6 +40,15 @@ xdg-open index.html
 python3 -m http.server 8080
 ```
 
+## Layout mockups
+
+`mockup.html` puts three compact "today" screens side by side — **A · Compacto**
+(hero + chart + event grid), **B · Gráfico** (chart with times/heights on the
+curve), **C · Tábua** (small chart + classic table) — each in a 390×844 frame
+with a fit badge for 844 and 667 px. On a phone the page switches one variant at
+a time with tabs; each card links to `?v=a|b|c` for a true fullscreen test.
+They use the real data and the same packed encoding as the site.
+
 ## Where the data comes from
 
 The Navy's own tide-table viewer (`Tábua de Marés`, CHM/DHN) serves one JSON
@@ -64,13 +75,14 @@ origin, then saved into `data/`.
 python3 build.py        # reads data/*.json, writes index.html
 ```
 
-The encoder is compact and lossless to the centimetre: samples are fixed-width
-base36 strings (minute delta, height in cm + 50), events carry an absolute
-minute and a P/B flag. 396 days fit in ~58 KB instead of ~1.6 MB of raw JSON.
-`build.py` asserts a full round-trip before writing.
+The encoder is lossless to the centimetre and much denser: each sample is two
+bytes (u8 minute delta, i8 centimetre delta); each high/low is one byte (6-bit
+index gap into the samples + 2-bit type). Both arrays are base64-encoded.
+11,425 samples + 1,956 extremes fit in ~32 KB (was ~58 KB in base36, ~1.6 MB as
+raw JSON). `tidecode.py` asserts the point and extreme round-trip before writing.
 
 To extend it (e.g. 2028): drop `paranagua_2028.json` into `data/`, add the year
-to the loop in `load_events()` and move `WINDOW_END`.
+to the loop in `tidecode.load_events()` and move `WINDOW_END`.
 
 ## Verification and caveats
 

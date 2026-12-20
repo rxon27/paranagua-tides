@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockups — Tábua de Maré mobile</title>
+<style>
+  :root{
+    --paper:#f2eee4; --card:#fffdf7; --ink:#122a38; --soft:#5d6d75; --line:#ded6c6;
+    --teal:#0e6f7c; --teal-soft:#dcecee; --amber:#a55f05; --amber-soft:#f4e6cf;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#e7e2d8;color:#1c2b33;font-family:var(--sans)}
+  .page-head{max-width:1320px;margin:0 auto;padding:26px 24px 6px}
+  .page-head h1{font-family:var(--serif);font-weight:600;font-size:1.55rem;margin:0}
+  .page-head .sub{font-size:.8rem;color:#5f6a70;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .badge{background:#dcecee;color:#0e6f7c;border-radius:999px;padding:3px 9px;font-size:.68rem;font-weight:600}
+  .badge.gray{background:#d9d4c8;color:#4a555b}
+  .tabs{display:none;gap:6px;margin-top:14px}
+  .tabs button{border:1px solid #cfc8b8;background:#f7f3e9;color:#5f6a70;font:inherit;font-size:.8rem;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .tabs button.on{background:#122a38;color:#f2eee4;border-color:#122a38}
+  .variants{display:flex;gap:22px;align-items:flex-start;padding:20px 24px 48px;max-width:1320px;margin:0 auto;overflow-x:auto}
+  .card{flex:none;width:390px}
+  .caption h2{font-size:.95rem;margin:0;font-weight:600}
+  .caption p{font-size:.74rem;color:#5f6a70;margin:3px 0 9px;line-height:1.45;min-height:3.2em}
+  .device{width:390px;height:844px;border-radius:30px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 24px 60px rgba(0,0,0,.16)}
+  .screen{width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans);position:relative}
+  .fit{font-size:.72rem;color:#5f6a70;margin-top:9px;display:flex;gap:8px;align-items:center}
+  .fit b{color:#1c2b33}
+  .fs{display:inline-block;margin-top:6px;font-size:.7rem;color:#0e6f7c;text-decoration:none;border-bottom:1px solid rgba(14,111,124,.35)}
+
+  /* ---------- app shell (used inside screens) ---------- */
+  .app{height:100%;display:flex;flex-direction:column;background:var(--paper)}
+  .mhead{flex:none;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .mhead .brand{display:flex;align-items:center;gap:8px;min-width:0}
+  .mhead .mark{width:26px;height:26px;flex:none}
+  .mhead .t{font-family:var(--serif);font-size:1.02rem;line-height:1.02;white-space:nowrap}
+  .mhead .s{font-family:var(--mono);font-size:.53rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:2px}
+  .mhead .tbtn{width:32px;height:32px;flex:none;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+  .mhead .tbtn svg{width:15px;height:15px}
+  .main{flex:1;min-height:0;padding:10px 12px 0;overflow:hidden}
+  .bnav{flex:none;height:50px;display:flex;align-items:center;gap:6px;padding:0 12px;border-top:1px solid var(--line);background:var(--paper)}
+  .bnav .nb{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:1rem;line-height:0;cursor:pointer}
+  .bnav .date{flex:1;text-align:center;font-family:var(--mono);font-size:.76rem;color:var(--soft);white-space:nowrap}
+  .bnav .mbtn{flex:none;border:1px solid var(--line);background:none;border-radius:999px;padding:7px 11px;font:inherit;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);cursor:pointer}
+  .lab{font-size:.55rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .trend{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;color:var(--amber)}
+  .trend.up{color:var(--teal)}
+  .trend.flat{color:var(--soft)}
+  .trend::before{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid currentColor}
+  .trend.up::before{border-top:0;border-bottom:6px solid currentColor}
+  .trend.flat::before{width:7px;height:1.5px;border:0;background:currentColor}
+
+  /* ---------- chart common ---------- */
+  .chart svg{display:block;width:100%;height:auto;overflow:visible}
+  .chart text{font-family:var(--mono);fill:var(--soft)}
+  .chart .line{fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .chart .area{fill:url(#gradM)}
+  .chart .dot{stroke:var(--card);stroke-width:1.6}
+  .chart .dot.pm{fill:var(--teal)}
+  .chart .dot.bm{fill:var(--amber)}
+  .chart .now{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 4;opacity:.45}
+  .chart .nowdot{fill:var(--card);stroke:var(--ink);stroke-width:1.8}
+  .chart .lbl.pm{fill:var(--teal)}
+  .chart .lbl.bm{fill:var(--amber)}
+
+  /* ---------- A · compacto ---------- */
+  .va .main{display:flex;flex-direction:column}
+  .va .sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .va .hero{display:grid;grid-template-columns:1.02fr .98fr;padding:12px 14px 11px;border-bottom:1px solid var(--line)}
+  .va .nowblk .big{font-family:var(--serif);font-size:2.55rem;line-height:.95;font-variant-numeric:tabular-nums;margin:3px 0 3px;letter-spacing:-.01em}
+  .va .nowblk .big small{font-size:.36em;margin-left:4px;color:var(--soft);font-family:var(--sans)}
+  .va .nowblk .tm{font-family:var(--mono);font-size:.55rem;color:var(--soft);margin-left:6px}
+  .va .nextblk{border-left:1px solid var(--line);padding-left:14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+  .va .nextblk .nt{font-family:var(--mono);font-size:.88rem;margin-top:4px;white-space:nowrap}
+  .va .nextblk .ns{font-size:.66rem;color:var(--soft);margin-top:3px}
+  .va .evgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px 12px;padding:8px 14px 9px}
+  .va .ev{display:flex;align-items:baseline;gap:5px;font-family:var(--mono);font-size:.72rem;padding:2px 0;font-variant-numeric:tabular-nums}
+  .va .ev .i{font-size:.58rem}
+  .va .ev.pm .i{color:var(--teal)}
+  .va .ev.bm .i{color:var(--amber)}
+  .va .ev .h{font-weight:700;margin-left:auto}
+  .va .note{font-size:.58rem;color:var(--soft);text-align:center;margin-top:8px}
+
+  /* ---------- B · gráfico ---------- */
+  .vb .bmain{flex:1;min-height:0;display:flex;flex-direction:column}
+  .vb .bhero{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:12px 16px 2px}
+  .vb .bnow .big{font-family:var(--serif);font-size:2.25rem;line-height:.9;font-variant-numeric:tabular-nums;margin-top:3px}
+  .vb .bnow .big small{font-size:.38em;margin-left:3px;color:var(--soft);font-family:var(--sans)}
+  .vb .bnow .trend{margin-top:2px}
+  .vb .bnext{text-align:right;padding-bottom:3px}
+  .vb .bnext .nt{display:block;font-family:var(--mono);font-size:.82rem;margin-top:4px}
+  .vb .bnext .ns{display:block;font-size:.66rem;color:var(--soft);margin-top:2px}
+  .vb .bchart{flex:none;padding:2px 0 0}
+  .vb .bstats{flex:none;display:flex;gap:14px;justify-content:center;padding:2px 16px 6px;font-size:.66rem;color:var(--soft)}
+  .vb .bstats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+  /* ---------- C · tábua ---------- */
+  .vc .cmain{flex:1;min-height:0;display:flex;flex-direction:column}
+  .vc .chero{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 6px}
+  .vc .cbig{font-family:var(--serif);font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums;margin-left:6px}
+  .vc .cbig small{font-size:.4em;color:var(--soft);margin-left:2px;font-family:var(--sans)}
+  .vc .cright{text-align:right;font-family:var(--mono);font-size:.72rem}
+  .vc .cright .lab{display:block;margin-bottom:2px}
+  .vc .cright b{font-weight:600}
+  .vc .cright span{color:var(--soft)}
+  .vc .cchart{flex:none;padding:4px 12px 0}
+  .vc .tbl{width:100%;border-collapse:collapse;font-size:.76rem;margin-top:4px}
+  .vc .tbl th{font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:600;text-align:left;padding:4px 14px;border-bottom:1px solid var(--line)}
+  .vc .tbl td{padding:5px 14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .vc .tbl tr:last-child td{border-bottom:0}
+  .vc .tbl .nm{display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .vc .tbl .i{font-size:.56rem}
+  .vc .tbl tr.pm .i{color:var(--teal)}
+  .vc .tbl tr.bm .i{color:var(--amber)}
+  .vc .tbl .hr{font-family:var(--mono)}
+  .vc .tbl .hh{text-align:right;font-weight:600}
+  .vc .tbl th.hh{text-align:right}
+
+  /* ---------- mockup page, mobile ---------- */
+  @media (max-width:820px){
+    .page-head{padding:18px 16px 0}
+    .tabs{display:flex}
+    .variants{display:block;padding:14px 16px 40px}
+    .card{display:none;width:100%}
+    .card.on{display:block}
+    .caption p{min-height:0}
+    .device{width:100%;height:auto;min-height:calc(100dvh - 190px);border-radius:14px}
+    .screen{height:auto;min-height:calc(100dvh - 190px)}
+    .app{min-height:calc(100dvh - 190px)}
+  }
+  /* ---------- fullscreen test (?v=a|b|c) ---------- */
+  body.full{background:var(--paper)}
+  body.full .page-head, body.full .caption, body.full .fit, body.full .fs{display:none !important}
+  body.full .variants{display:block;padding:0;max-width:none;overflow:visible}
+  body.full .card{display:none;width:100%}
+  body.full .card.on{display:block}
+  body.full .device{width:100%;height:100dvh;border-radius:0;border:0;box-shadow:none}
+  body.full .screen{height:100dvh}
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <h1>Layouts para o celular <span class="badge gray">mockup</span></h1>
+  <p class="sub">
+    Dados reais de hoje, estação 60132.
+    <span class="badge">dados <span id="sizebadge">—</span></span>
+    <span class="badge gray">antes: 58 KB · 11.425 pontos</span>
+  </p>
+  <div class="tabs" role="tablist">
+    <button data-v="a" class="on">A · Compacto</button>
+    <button data-v="b">B · Gráfico</button>
+    <button data-v="c">C · Tábua</button>
+  </div>
+</header>
+
+<div class="variants">
+  <section class="card on" data-v="a" data-h="542">
+    <div class="caption">
+      <h2>A · Compacto</h2>
+      <p>Herói curto + gráfico + grade de eventos. Tudo o que importa de hoje cabe sem rolar, com a tabela completa ainda visível.</p>
+    </div>
+    <div class="device"><div class="screen" id="screen-a"></div></div>
+    <div class="fit"></div>
+    <a class="fs" href="?v=a">abrir em tela cheia</a>
+  </section>
+
+  <section class="card" data-v="b" data-h="518">
+    <div class="caption">
+      <h2>B · Gráfico</h2>
+      <p>O gráfico domina; horas e alturas ficam na própria curva. Sem tabela — leitura de relance, layout mais calmo.</p>
+    </div>
+    <div class="device"><div class="screen" id="screen-b"></div></div>
+    <div class="fit"></div>
+    <a class="fs" href="?v=b">abrir em tela cheia</a>
+  </section>
+
+  <section class="card" data-v="c" data-h="512">
+    <div class="caption">
+      <h2>C · Tábua</h2>
+      <p>Gráfico compacto + tabela de 5 linhas, como a tábua impressa. Mais informação por centímetro, menos destaque visual.</p>
+    </div>
+    <div class="device"><div class="screen" id="screen-c"></div></div>
+    <div class="fit"></div>
+    <a class="fs" href="?v=c">abrir em tela cheia</a>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const DATA = __TIDE_DATA__;
+  const pad = n => String(n).padStart(2, "0");
+  const fmt = v => v.toFixed(2).replace(".", ",");
+  const MONTHS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  const MONTHS_SHORT = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+  const DOW_SHORT = ["dom","seg","ter","qua","qui","sex","sáb"];
+
+  // ---- decode packed points ----------------------------------------------
+  const S = [], E = [];
+  (() => {
+    const raw = atob(DATA.points);
+    let t = 0, h = 0;
+    for (let i = 0; i < raw.length; i += 2) {
+      t += raw.charCodeAt(i);
+      let dh = raw.charCodeAt(i + 1);
+      if (dh > 127) dh -= 256;
+      h += dh;
+      S.push([t, h]);
+    }
+    const ex = atob(DATA.extremes);
+    let idx = -1;
+    for (let i = 0; i < ex.length; i++) {
+      const b = ex.charCodeAt(i);
+      idx += b & 0x3f;
+      E.push({ min: S[idx][0], cm: S[idx][1], type: (b >> 6) === 1 ? "P" : "B" });
+    }
+  })();
+
+  const BASE = Date.UTC(2026, 11, 1, 0, 0, 0);
+  const MIN = 60000, THREE_H = 3 * 3600000;
+  const ms = m => BASE + m * MIN;
+  const keyOf = m => { const d = new Date(ms(m)); return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()); };
+  const keyToMs = k => { const [y, m, d] = k.split("-").map(Number); return Date.UTC(y, m - 1, d, 0, 0, 0); };
+  const hhmm = m => { const d = new Date(ms(m)); return pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()); };
+  const nowWall = () => Date.now() - THREE_H;
+  const todayKey = () => { const d = new Date(nowWall()); return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()); };
+
+  function heightAt(min) {
+    if (min <= S[0][0]) return S[0][1];
+    const last = S[S.length - 1];
+    if (min >= last[0]) return last[1];
+    let lo = 0, hi = S.length - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (S[mid][0] <= min) lo = mid; else hi = mid; }
+    const [t0, h0] = S[lo], [t1, h1] = S[hi];
+    return h0 + (h1 - h0) * (min - t0) / (t1 - t0);
+  }
+
+  const today = todayKey();
+  const evs = E.filter(e => keyOf(e.min) === today);
+  const now = nowWall();
+  const nm = (now - BASE) / MIN;
+  const hNow = heightAt(nm), hPrev = heightAt(nm - 10);
+  const dh = hNow - hPrev;
+  const tcls = Math.abs(dh) < 0.5 ? "flat" : dh > 0 ? "up" : "down";
+  const ttxt = Math.abs(dh) < 0.5 ? "estável" : dh > 0 ? "subindo" : "descendo";
+  const next = E.find(e => ms(e.min) > now);
+  const nextType = next ? (next.type === "P" ? "Preamar" : "Baixamar") : "—";
+  const minsTo = next ? Math.round((ms(next.min) - now) / MIN) : 0;
+  const cd = next ? (minsTo < 60 ? "em " + minsTo + " min" : "em " + Math.floor(minsTo / 60) + "h" + pad(minsTo % 60)) : "";
+  const timeNow = (() => { const d = new Date(now); return pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()); })();
+  const dparts = new Date(keyToMs(today));
+  const dateShort = DOW_SHORT[dparts.getUTCDay()] + ", " + dparts.getUTCDate() + " " + MONTHS_SHORT[dparts.getUTCMonth()];
+  const hs = evs.map(e => e.cm);
+  const amp = hs.length ? Math.max(...hs) - Math.min(...hs) : 0;
+
+  // ---- chart --------------------------------------------------------------
+  function chartSVG(key, w, h, o) {
+    o = Object.assign({ l: 30, r: 10, t: 10, b: 20, fs: 9, ticks: [0, 1, 2], labels: false, dots: true }, o || {});
+    const YMIN = -0.6, YMAX = 2.4;
+    const X = m => o.l + m / 1440 * (w - o.l - o.r);
+    const Y = v => o.t + (YMAX - v) / (YMAX - YMIN) * (h - o.t - o.b);
+    const start = (keyToMs(key) - BASE) / MIN;
+
+    const pts = [];
+    for (let m = 0; m <= 1440; m += 5) pts.push([X(m), Y(heightAt(start + m) / 100)]);
+    const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+    const area = line + " L" + X(1440).toFixed(1) + "," + Y(YMIN).toFixed(1) + " L" + X(0).toFixed(1) + "," + Y(YMIN).toFixed(1) + " Z";
+
+    let grid = "";
+    o.ticks.forEach(v => {
+      const y = Y(v);
+      grid += '<line x1="' + o.l + '" y1="' + y.toFixed(1) + '" x2="' + (w - o.r) + '" y2="' + y.toFixed(1) + '" stroke="#ded6c6" stroke-width="1"' + (v === 0 ? ' opacity=".65"' : "") + "/>";
+      grid += '<text x="' + (o.l - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="' + o.fs + '">' + fmt(v) + "</text>";
+    });
+    for (let hh = 0; hh <= 24; hh += 6) {
+      const x = X(hh * 60);
+      const anchor = hh === 0 ? "start" : hh === 24 ? "end" : "middle";
+      const tx = hh === 0 ? x - 2 : hh === 24 ? x + 2 : x;
+      grid += '<line x1="' + x.toFixed(1) + '" y1="' + o.t + '" x2="' + x.toFixed(1) + '" y2="' + (h - o.b) + '" stroke="#ded6c6" stroke-width="1" stroke-dasharray="2 6" opacity=".6"/>';
+      grid += '<text x="' + tx.toFixed(1) + '" y="' + (h - 6) + '" text-anchor="' + anchor + '" font-size="' + o.fs + '">' + hh + "h</text>";
+    }
+
+    let dots = "";
+    if (o.dots) {
+      dots = E.filter(e => keyOf(e.min) === key).map(e => {
+        const x = X(e.min - start), y = Y(e.cm / 100);
+        return '<circle class="dot ' + (e.type === "P" ? "pm" : "bm") + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.8"><title>' + (e.type === "P" ? "Preamar" : "Baixamar") + " " + hhmm(e.min) + " · " + fmt(e.cm / 100) + " m</title></circle>";
+      }).join("");
+    }
+
+    let labels = "";
+    if (o.labels) {
+      const boxes = [];
+      const items = E.filter(e => keyOf(e.min) === key).map(e => ({ e: e, x: X(e.min - start), y: Y(e.cm / 100) }));
+      labels = items.map(it => {
+        const above = it.e.type === "P";
+        const cands = above ? [it.y - 20, it.y - 34, it.y - 48] : [it.y + 16, it.y + 30, it.y + 44];
+        let y1 = cands[0];
+        for (const cy of cands) {
+          const b = { x1: it.x - 23, x2: it.x + 23, y1: cy - 9, y2: cy + 9 };
+          if (b.y1 < o.t + 2 || b.y2 > h - o.b - 2) continue;
+          const hit = boxes.some(q => !(b.x2 < q.x1 || b.x1 > q.x2 || b.y2 < q.y1 || b.y1 > q.y2));
+          if (!hit) { y1 = cy; break; }
+        }
+        boxes.push({ x1: it.x - 23, x2: it.x + 23, y1: y1 - 9, y2: y1 + 9 });
+        const cls = above ? "pm" : "bm";
+        return '<text class="lbl ' + cls + '" x="' + it.x.toFixed(1) + '" y="' + y1.toFixed(1) + '" text-anchor="middle" font-size="8.4">' + hhmm(it.e.min) + "</text>" +
+               '<text class="lbl" x="' + it.x.toFixed(1) + '" y="' + (y1 + 9).toFixed(1) + '" text-anchor="middle" font-size="8.4" fill="#5d6d75">' + fmt(it.e.cm / 100) + "</text>";
+      }).join("");
+    }
+
+    let nowMark = "";
+    if (key === today) {
+      const m = (now - BASE) / MIN - start;
+      if (m >= 0 && m <= 1440) {
+        const x = X(m), y = Y(heightAt(start + m) / 100);
+        nowMark = '<line class="now" x1="' + x.toFixed(1) + '" y1="' + o.t + '" x2="' + x.toFixed(1) + '" y2="' + (h - o.b) + '"/>' +
+                  '<circle class="nowdot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.4"/>';
+      }
+    }
+
+    return '<div class="chart"><svg viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' +
+      '<defs><linearGradient id="gradM" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#0e6f7c" stop-opacity=".18"/>' +
+      '<stop offset="1" stop-color="#0e6f7c" stop-opacity="0"/></linearGradient></defs>' +
+      grid + '<path class="area" d="' + area + '"/><path class="line" d="' + line + '"/>' + dots + labels + nowMark + "</svg></div>";
+  }
+
+  // ---- shared fragments ---------------------------------------------------
+  const mark = '<svg class="mark" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="none" stroke="#d8d0c0"/><path d="M4 15c2.2 0 2.2-2.2 4.4-2.2S10.6 15 12.8 15s2.2-2.2 4.4-2.2S19.4 15 21.6 15" fill="none" stroke="#0e6f7c" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>';
+
+  function header() {
+    return '<header class="mhead"><div class="brand">' + mark +
+      '<div><div class="t">Tábua de Maré</div><div class="s">Paranaguá · 60132</div></div></div>' +
+      '<button class="tbtn" aria-label="Alternar tema">' + moon + "</button></header>";
+  }
+  function bnav() {
+    return '<nav class="bnav"><button class="nb" aria-label="Dia anterior">‹</button>' +
+      '<div class="date">' + dateShort + '</div>' +
+      '<button class="nb" aria-label="Dia seguinte">›</button>' +
+      '<button class="mbtn">Mês</button></nav>';
+  }
+  function trendHTML() { return '<span class="trend ' + tcls + '">' + ttxt + "</span>"; }
+
+  // ---- A · compacto -------------------------------------------------------
+  function renderA(el) {
+    const appH = el.clientHeight || 844;
+    const chArt = Math.max(220, Math.min(340, appH - 330));
+    el.innerHTML = '<div class="app va">' + header() +
+      '<main class="main"><article class="sheet">' +
+        '<section class="hero">' +
+          '<div class="nowblk"><div class="lab">Agora</div>' +
+            '<div class="big">' + fmt(hNow / 100) + '<small>m</small></div>' +
+            '<div>' + trendHTML() + '<span class="tm">' + timeNow + ' BRT</span></div></div>' +
+          '<div class="nextblk"><div class="lab">Próxima</div>' +
+            '<div class="nt">' + nextType + (next ? " · " + hhmm(next.min) : "") + '</div>' +
+            '<div class="ns">' + (next ? fmt(next.cm / 100) + " m · " + cd : "") + '</div></div>' +
+        '</section>' +
+        '<div class="chartwrap">' + chartSVG(today, 364, chArt, { l: 28, r: 8, t: 8, b: 18, fs: 8.6, ticks: [0, 1, 2] }) + '</div>' +
+        '<section class="evgrid">' +
+          evs.map(e => '<div class="ev ' + (e.type === "P" ? "pm" : "bm") + '"><span class="i">' + (e.type === "P" ? "▲" : "▼") + '</span><span>' + hhmm(e.min) + '</span><span class="h">' + fmt(e.cm / 100) + '</span></div>').join("") +
+        '</section>' +
+      '</article><div class="note">' + evs.length + ' eventos hoje · amplitude ' + fmt(amp / 100) + ' m</div></main>' +
+      bnav() + '</div>';
+  }
+
+  // ---- B · gráfico --------------------------------------------------------
+  function renderB(el) {
+    const appH = el.clientHeight || 844;
+    const chArt = Math.max(280, Math.min(420, appH - 240));
+    el.innerHTML = '<div class="app vb">' + header() +
+      '<div class="bmain">' +
+        '<section class="bhero">' +
+          '<div class="bnow"><div class="lab">Agora · ' + timeNow + ' BRT</div>' +
+            '<div class="big">' + fmt(hNow / 100) + '<small>m</small></div>' + trendHTML() + '</div>' +
+          '<div class="bnext"><div class="lab">Próxima</div>' +
+            '<span class="nt">' + nextType + (next ? " " + hhmm(next.min) : "") + '</span>' +
+            '<span class="ns">' + (next ? fmt(next.cm / 100) + " m · " + cd : "") + '</span></div>' +
+        '</section>' +
+        '<div class="bchart">' + chartSVG(today, 390, chArt, { l: 32, r: 14, t: 30, b: 24, fs: 8.8, ticks: [0, 1, 2], labels: true }) + '</div>' +
+        '<div class="bstats"><span>Amplitude <b>' + fmt(amp / 100) + ' m</b></span><span>Máx <b>' + fmt(Math.max(...hs) / 100) + '</b></span><span>Mín <b>' + fmt(Math.min(...hs) / 100) + '</b></span></div>' +
+      '</div>' + bnav() + '</div>';
+  }
+
+  // ---- C · tábua ----------------------------------------------------------
+  function renderC(el) {
+    const appH = el.clientHeight || 844;
+    const chArt = Math.max(150, Math.min(230, appH - 460));
+    el.innerHTML = '<div class="app vc">' + header() +
+      '<div class="cmain">' +
+        '<section class="chero">' +
+          '<div><span class="lab">Agora</span><span class="cbig">' + fmt(hNow / 100) + '<small>m</small></span> ' + trendHTML() + '</div>' +
+          '<div class="cright"><span class="lab">Próxima</span><b>' + nextType + (next ? " " + hhmm(next.min) : "") + '</b> <span>' + (next ? fmt(next.cm / 100) : "") + '</span></div>' +
+        '</section>' +
+        '<div class="cchart">' + chartSVG(today, 366, chArt, { l: 26, r: 8, t: 8, b: 16, fs: 8.2, ticks: [0, 1, 2] }) + '</div>' +
+        '<table class="tbl"><thead><tr><th>Evento</th><th>Hora</th><th class="hh">Altura</th></tr></thead><tbody>' +
+          evs.map(e => '<tr class="' + (e.type === "P" ? "pm" : "bm") + '"><td><span class="nm"><span class="i">' + (e.type === "P" ? "▲" : "▼") + '</span>' + (e.type === "P" ? "Preamar" : "Baixamar") + '</span></td><td class="hr">' + hhmm(e.min) + '</td><td class="hh">' + fmt(e.cm / 100) + ' m</td></tr>').join("") +
+        '</tbody></table>' +
+      '</div>' + bnav() + '</div>';
+  }
+
+  // ---- boot --------------------------------------------------------------
+  const screens = { a: document.getElementById("screen-a"), b: document.getElementById("screen-b"), c: document.getElementById("screen-c") };
+  const fullMatch = location.search.match(/[?&]v=([abc])/);
+  if (fullMatch) document.body.classList.add("full"); // before measuring heights
+  renderA(screens.a);
+  renderB(screens.b);
+  renderC(screens.c);
+
+  document.getElementById("sizebadge").textContent =
+    ((DATA.points.length + DATA.extremes.length) / 1024).toFixed(0) + " KB · " +
+    DATA.count.toLocaleString("pt-BR") + " pontos";
+
+  document.querySelectorAll(".card").forEach(card => {
+    const h = +card.dataset.h;
+    card.querySelector(".fit").innerHTML =
+      "<b>mín. " + h + " px</b><span>844: " + (h <= 844 ? "✓" : "✗") + "</span><span>667: " + (h <= 667 ? "✓" : "✗") + "</span>";
+  });
+
+  const tabs = Array.from(document.querySelectorAll(".tabs button"));
+  const cards = Array.from(document.querySelectorAll(".card"));
+  function setVariant(v) {
+    tabs.forEach(t => t.classList.toggle("on", t.dataset.v === v));
+    cards.forEach(c => c.classList.toggle("on", c.dataset.v === v));
+  }
+  tabs.forEach(t => t.addEventListener("click", () => {
+    setVariant(t.dataset.v);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
+
+  if (fullMatch) setVariant(fullMatch[1]);
+})();
+</script>
+</body>
+</html>

@@ -458,18 +458,25 @@
   const DOW = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
   const DOW_SHORT = ["dom","seg","ter","qua","qui","sex","sáb"];
 
-  // ---- decode compact data ------------------------------------------------
-  const dec = (s, i, w) => parseInt(s.slice(i * w, i * w + w), 36);
-  const S = (() => {
-    const t = DATA.samples.t, h = DATA.samples.h, out = [];
-    let m = 0;
-    for (let i = 0; i < t.length / 2; i++) { m += dec(t, i, 2); out.push([m, dec(h, i, 2) - 50]); }
-    return out;
-  })();
-  const E = (() => {
-    const t = DATA.extremes.t, h = DATA.extremes.h, k = DATA.extremes.k, out = [];
-    for (let i = 0; i < t.length / 4; i++) out.push({ min: dec(t, i, 4), cm: dec(h, i, 2) - 50, type: k[i] });
-    return out;
+  // ---- decode packed points ----------------------------------------------
+  const S = [], E = [];
+  (() => {
+    const raw = atob(DATA.points);
+    let t = 0, h = 0;
+    for (let i = 0; i < raw.length; i += 2) {
+      t += raw.charCodeAt(i);
+      let dh = raw.charCodeAt(i + 1);
+      if (dh > 127) dh -= 256;
+      h += dh;
+      S.push([t, h]);
+    }
+    const ex = atob(DATA.extremes);
+    let idx = -1;
+    for (let i = 0; i < ex.length; i++) {
+      const b = ex.charCodeAt(i);
+      idx += b & 0x3f;
+      E.push({ min: S[idx][0], cm: S[idx][1], type: (b >> 6) === 1 ? "P" : "B" });
+    }
   })();
 
   // ---- time helpers (wall-clock minutes, BRT = UTC-3) --------------------
@@ -485,7 +492,7 @@
   const hhmm = (min) => { const d = new Date(ms(min)); return pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()); };
   const nowWall = () => Date.now() - THREE_H;
   const FIRST = keyOf(0);
-  const LAST = keyOf(DATA.lastMinute);
+  const LAST = keyOf(S[S.length - 1][0]);
   const LAST_MS = keyToMs(LAST);
   const todayKey = () => {
     const d = new Date(nowWall());
