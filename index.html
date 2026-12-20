@@ -103,6 +103,7 @@
     grid-template-columns:1fr 56px 1fr;
     grid-template-areas:"la mid lb" "va mid vb" "sa mid sb";
     align-items:end;
+    text-align:center;
     padding:11px 16px 10px;
     border-bottom:1px solid var(--line);
   }
@@ -121,8 +122,9 @@
   }
   .big small{font-size:.34em;color:var(--soft);margin-left:4px;font-family:var(--sans);letter-spacing:.02em}
   .nval{font-family:var(--mono);font-size:1.12rem;font-weight:600;line-height:1.12;padding-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .nval .nt{font-family:var(--serif);font-size:.84rem;font-weight:400;color:var(--soft);margin-left:5px}
-  .sub{display:flex;align-items:center;gap:6px;padding-top:5px;font-size:.68rem;color:var(--soft);white-space:nowrap;overflow:hidden}
+  .nval .nt{display:block;font-family:var(--serif);font-size:.84rem;font-weight:400;color:var(--soft);margin-top:1px}
+  .nval .nt:empty{display:none}
+  .sub{display:flex;align-items:center;justify-content:center;gap:6px;padding-top:5px;font-size:.68rem;color:var(--soft);white-space:nowrap;overflow:hidden}
   .sub .tm{font-family:var(--mono);font-size:.62rem}
   .trendbox{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;z-index:1;background:var(--paper);padding:3px 0}
   .trendbox[hidden]{display:none}
@@ -308,7 +310,7 @@
       <div class="lab la" id="heroLabA">Agora</div>
       <div class="lab lb" id="heroLabB">Próxima</div>
       <div class="big va"><span id="nowHeight">—</span><small>m</small></div>
-      <div class="nval vb"><span id="nextTime">—</span> <span class="nt" id="nextType">—</span></div>
+      <div class="nval vb"><span id="nextTime">—</span><span class="nt" id="nextType">—</span></div>
       <div class="sub sa" id="subA"></div>
       <div class="sub sb" id="nextSub"></div>
       <div class="mid">
